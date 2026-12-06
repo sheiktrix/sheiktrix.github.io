@@ -9,31 +9,33 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DigiHealth Case Study | Sheik Mohideen A</title>
 <meta name="description" content="A team case study on diabetes care for people with low digital literacy: research into missed follow-ups and scattered records, and a records-first MVP with reminders, local languages and voice.">
 <meta name="author" content="Sheik Mohideen A">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f2861f">
+<meta name="theme-color" content="#141d31">
 <link rel="canonical" href="https://sheiktrix.github.io/digihealth.html">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://sheiktrix.github.io/digihealth.html">
 <meta property="og:title" content="Diabetes Care Built Around Missed Follow-Ups and Scattered Records">
 <meta property="og:description" content="A product case study by Sheik Mohideen A, with Sonali Das and Ashish Sankhua: one place for records, and nudges that fit the day.">
-<meta property="og:image" content="https://sheiktrix.github.io/assets/og-digihealth.jpg">
+<meta property="og:image" content="https://sheiktrix.github.io/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="DigiHealth case study by Sheik Mohideen A">
+<meta property="og:image:alt" content="Sheik Mohideen A, Product Management">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://sheiktrix.github.io/assets/og-digihealth.jpg">
+<meta name="twitter:image" content="https://sheiktrix.github.io/assets/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 
-<body>
+<body class="case-page space-top">
 <a class="skip" href="#main">Skip to content</a>
 
 <!-- ===== HEADER & MENU (same as the homepage; links go back to its sections) ===== -->
@@ -63,6 +65,8 @@
 
 <main id="main" class="case">
 
+<!-- ===== SPACE TOP: back link, title, facts and At a Glance sit on the starry navy band ===== -->
+<div class="space-band case-band" data-space>
 <div class="wrap case-top">
   <a class="back-link" href="index.html#projects"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>Back to My Projects</a>
 </div>
@@ -70,7 +74,7 @@
 <!-- ===== SUMMARY ===== -->
 <header class="wrap case-hero">
   <p class="project-meta"><span class="tag">Case Study</span> <span><strong>DigiHealth</strong>, Low Digital Literacy</span></p>
-  <h1 class="case-title">Diabetes Care Built Around Missed Follow-Ups and Scattered Records</h1>
+  <h1 class="case-title">Diabetes Care Built Around Missed <span class="nowrap">Follow-Ups</span> and Scattered Records</h1>
   <p class="case-lead">DigiHealth is a mobile-first app that helps people with type 2 diabetes keep their health records in one place and get timely reminders for medicines, tests and doctor visits. It began as a team project with Sonali Das and Ashish Sankhua. As the team's designer, I owned the user flow and wireframes, and I later reworked the case on my own.</p>
   <dl class="case-facts">
     <div><dt>Role</dt><dd>Designer, with Sonali Das (user research) and Ashish Sankhua (scrum master)</dd></div>
@@ -88,6 +92,7 @@
     <div class="glance-card"><p class="glance-label">How I'd Test It</p><p>Four hypotheses, tested in a pilot with 50–100 patients in three cities.</p></div>
   </div>
 </section>
+</div>
 
 <div class="wrap case-layout">
   <nav class="toc" aria-label="On this page">
@@ -134,7 +139,7 @@
     <!-- ===== DISCOVERY ===== -->
     <section class="case-section" id="discovery" aria-labelledby="discovery-title">
       <h2 class="case-h2" id="discovery-title">Six Conversations About Diaries, Alarms and Apps</h2>
-      <p>Sonali led the team's user research: six interviews with people managing type 2 diabetes, hypertension or asthma, about how they explore, engage with and what they expect from health tools.</p>
+      <p>Sonali led the team's user research: six interviews with people managing type 2 diabetes, hypertension or asthma, about how they find and use health tools, and what they expect from them.</p>
       <h3 class="case-h3">What the Interviews Showed</h3>
       <div class="clue-grid">
         <div class="clue"><strong>"I was writing in a small diary, but I keep forgetting. I tried using an app, but it needed too many steps."</strong><p>Living with type 2 diabetes</p></div>
@@ -349,7 +354,7 @@
 
 <!-- ===== MORE PROJECTS ===== -->
 <nav class="wrap case-pager" aria-label="More projects">
-  <a class="pager-link" href="fittrack.html"><small>Previous Project</small><span>First-Week Churn Was a Motivation Problem, Not a Tracking Problem</span></a>
+  <a class="pager-link" href="fittrack.html"><small>Previous Project</small><span><span class="nowrap">First-Week</span> Churn Was a Motivation Problem, Not a Tracking Problem</span></a>
   <a class="pager-link is-next" href="index.html#projects"><small>All Projects</small><span>Back to My Projects</span></a>
 </nav>
 
@@ -376,6 +381,7 @@
 
 </main>
 
+<script src="assets/space.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>

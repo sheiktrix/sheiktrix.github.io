@@ -1,29 +1,30 @@
 <!DOCTYPE html>
 <!--
-  Sheik Mohideen A - career portfolio
-  ===================================
+  Sheik Mohideen A - career portfolio (home page)
+  ===============================================
   How to edit this file:
   - Every section below is marked with a comment like  ===== MY STORY =====
     Change the text between the tags; keep the tags themselves.
-  - Colours, fonts, shadows and page width live in assets/site.css (the DESIGN TOKENS block at the top).
-    Every page shares assets/site.css and assets/site.js, so a design change happens once.
-  - Each case study has its own page next to this one, such as bhashanow.html.
-  - Images, fonts and your resume PDF live in the assets/ folder.
-    To update your resume, upload a new PDF with exactly the same name:
+  - The design is shared with every case study page:
+    colours, fonts and spacing live in assets/site.css (DESIGN TOKENS at the top),
+    and the menu, photo orbit and scroll animations in assets/site.js.
+  - The stars, shooting stars and the ring of rocks around your photo live in
+    assets/space.js. Any section with data-space gets a starry sky.
+  - The navy first screen (Midnight Hero) comes from class="home" on <body>;
+    its colours are the --night tokens in assets/site.css.
+  - To update your resume, upload a new PDF with exactly the same name:
     assets/Sheik_Mohideen_A.pdf
   - Icons are drawn once in the ICONS block at the top of <body> and reused by name.
-  - The 3D orbit around your photo is drawn by assets/site.js
-    (look for  ===== HERO ORBIT ===== ).
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sheik Mohideen A | Product Management | Career Portfolio</title>
 <meta name="description" content="Career portfolio of Sheik Mohideen A: 4 years of finding the real problem and shipping the fix, including two AI agents at Skysecure, GrowthHub's go-to-market with Pine Labs, and product case studies.">
 <meta name="author" content="Sheik Mohideen A">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f2861f">
+<meta name="theme-color" content="#141d31">
 
 <!-- ===== SITE ADDRESS =====
      Set up for https://sheiktrix.github.io/ (your LinkedIn handle).
@@ -58,13 +59,14 @@
 
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add('js');</script>
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
+<body class="home space-top">
 
-<body>
 <a class="skip" href="#main">Skip to content</a>
 
 <!-- ===== ICONS (drawn once, reused below with <use href="#name">) ===== -->
@@ -131,7 +133,7 @@
 <main id="main">
 
 <!-- ===== MY CAREER PORTFOLIO (intro) ===== -->
-<section class="hero" id="top" aria-labelledby="hero-name">
+<section class="hero" id="top" data-space="warm" aria-labelledby="hero-name">
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <h1 id="hero-name">Sheik<br> Mohideen&nbsp;A</h1>
@@ -148,8 +150,7 @@
       <canvas class="orbit orbit-back" aria-hidden="true"></canvas>
       <div class="portrait-stage">
         <picture>
-          <source srcset="assets/portrait.webp" type="image/webp">
-          <img class="portrait" src="assets/portrait.jpg" width="760" height="826" alt="Sheik Mohideen A" fetchpriority="high">
+                    <img class="portrait" src="assets/portrait.webp" width="760" height="826" alt="Sheik Mohideen A" fetchpriority="high">
         </picture>
       </div>
       <canvas class="orbit orbit-front" aria-hidden="true"></canvas>
@@ -161,20 +162,27 @@
 <section class="section" id="story" aria-labelledby="story-title">
   <div class="wrap">
     <h2 class="section-title" id="story-title">My Story</h2>
-    <p class="lead">I find the real problem before anything gets built. Over 4&nbsp;years in project management, I've shipped two AI agents at Skysecure, and I'm now focused on product management.</p>
-    <dl class="story-facts">
-      <div><dt>Experience</dt><dd>4 years</dd></div>
-      <div><dt>Current Role</dt><dd>Project Manager, Skysecure Technologies</dd></div>
-      <div><dt>Based In</dt><dd>Bengaluru, India</dd></div>
-      <div><dt>Open To</dt><dd>Product Manager Roles</dd></div>
-    </dl>
+    <div class="resume-grid">
+      <div>
+        <p class="lead">I find the real problem before anything gets built. I've spent 4&nbsp;years in project management, and at Skysecure I've shipped two AI agents that lifted resolution efficiency by 40% and cut manual ticket effort by 30%.</p>
+        <p class="lead">Now I'm focused on product management. On a <span class="nowrap">real-world</span> project with Pine Labs, I shaped GrowthHub's positioning, ICP framework, and <span class="nowrap">pilot-led</span> sales playbook, and built Audience Creation, a prototype recommendation engine. My case studies take on consumer problems: onboarding churn, retention, and trust among <span class="nowrap">first-time</span> users in Tier&nbsp;2/3 India.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Experience</dt><dd>4 years</dd></div>
+        <div><dt>Current Role</dt><dd>Project Manager, Skysecure Technologies</dd></div>
+        <div><dt>Certification</dt><dd>International Certificate in Product Management, IPL (2026)</dd></div>
+        <div><dt>Education</dt><dd>B.Sc. Mathematics, Guru Nanak College</dd></div>
+        <div><dt>Based In</dt><dd>Bengaluru, India</dd></div>
+        <div><dt>Open To</dt><dd>Product Manager Roles</dd></div>
+      </dl>
+    </div>
   </div>
 </section>
 
 <!-- ===== PROJECTS =====
      Each card is short on purpose: the full story lives on its own page.
      A card says what the product is (one line) and its use cases, then The Signal and The Real Problem.
-     To add a project, copy one <article class="project is-compact"> block and edit it.
+     To add a project, copy one <article class="project"> block and edit it.
      "The Signal" (blue) is what the numbers or the brief said;
      "The Real Problem" (orange) is what was actually going on. -->
 <section class="section" id="projects" aria-labelledby="projects-title">
@@ -183,7 +191,7 @@
 
     <div class="project-group">
       <div class="project-grid">
-        <article class="project is-compact" id="growthhub">
+        <article class="project" id="growthhub">
           <header class="project-head">
             <p class="project-meta"><span class="tag tag-live">Real-World Project</span> <span><strong>Pine Labs × IPL Product Gigs</strong></span></p>
             <h4><a class="project-link" href="growthhub.html">GrowthHub: An ICP Framework, a <span class="nowrap">Seven-Step</span> Pitch and an Audience Creation Prototype</a></h4>
@@ -199,7 +207,7 @@
           </div>
         </article>
 
-        <article class="project is-compact" id="ai-agents">
+        <article class="project" id="ai-agents">
           <header class="project-head">
             <p class="project-meta"><span class="tag tag-shipped">Shipped at Work</span> <span><strong>Skysecure Technologies</strong></span></p>
             <h4>Two AI Agents That Raised Resolution Efficiency 40% and Cut Manual Effort 30%</h4>
@@ -219,10 +227,10 @@
     <div class="project-group">
       <h3 class="group-title">Product Case Studies</h3>
       <div class="project-grid">
-        <article class="project is-compact" id="bhashanow">
+        <article class="project" id="bhashanow">
           <header class="project-head">
             <p class="project-meta"><span class="tag">Case Study</span> <span><strong>BhashaNow</strong>, Activation and Retention</span></p>
-            <h4><a class="project-link" href="bhashanow.html">BhashaNow's Drop-Off Was a Fear Problem, Not a Language Problem</a></h4>
+            <h4><a class="project-link" href="bhashanow.html">BhashaNow's <span class="nowrap">Drop-Off</span> Was a Fear Problem, Not a Language Problem</a></h4>
             <p class="project-desc">An AI tutor that helps Tamil-first learners practise spoken English.</p>
             <dl class="use-cases"><dt>Use Cases</dt><dd>Spoken English Practice</dd><dd>Speaking Confidence</dd><dd>Job Readiness</dd></dl>
           </header>
@@ -235,7 +243,7 @@
           </div>
         </article>
 
-        <article class="project is-compact" id="snapmint">
+        <article class="project" id="snapmint">
           <header class="project-head">
             <p class="project-meta"><span class="tag">Case Study</span> <span><strong>Snapmint</strong>, BNPL Conversion</span></p>
             <h4>Low BNPL Conversion Was a Trust Problem, Not a UX Gap</h4>
@@ -247,14 +255,13 @@
               <div class="split-signal"><p class="split-label">The Signal</p><p>Low first-order conversion at the credit check.</p></div>
               <div class="split-real"><p class="split-label">The Real Problem</p><p>Trust and fear among first-time credit users in Tier 2/3 India.</p></div>
             </div>
-            <p class="project-soon">Full Case Study Coming Soon</p>
           </div>
         </article>
 
-        <article class="project is-compact" id="fittrack">
+        <article class="project" id="fittrack">
           <header class="project-head">
             <p class="project-meta"><span class="tag">Case Study</span> <span><strong>FitTrack</strong>, First-Week Churn</span></p>
-            <h4><a class="project-link" href="fittrack.html">First-Week Churn Was a Motivation Problem, Not a Tracking Problem</a></h4>
+            <h4><a class="project-link" href="fittrack.html"><span class="nowrap">First-Week</span> Churn Was a Motivation Problem, Not a Tracking Problem</a></h4>
             <p class="project-desc">A mobile app for tracking workouts and health routines.</p>
             <dl class="use-cases"><dt>Use Cases</dt><dd>Workout Tracking</dd><dd>Health Routines</dd><dd>Progress Tracking</dd></dl>
           </header>
@@ -267,10 +274,10 @@
           </div>
         </article>
 
-        <article class="project is-compact" id="digihealth">
+        <article class="project" id="digihealth">
           <header class="project-head">
             <p class="project-meta"><span class="tag">Case Study</span> <span><strong>DigiHealth</strong>, Low Digital Literacy</span></p>
-            <h4><a class="project-link" href="digihealth.html">Diabetes Care Built Around Missed Follow-Ups and Scattered Records</a></h4>
+            <h4><a class="project-link" href="digihealth.html">Diabetes Care Built Around Missed <span class="nowrap">Follow-Ups</span> and Scattered Records</a></h4>
             <p class="project-desc">A mobile-first app that helps people with type 2 diabetes manage their care.</p>
             <dl class="use-cases"><dt>Use Cases</dt><dd>Health Records</dd><dd>Medicine Reminders</dd><dd>Test and Visit Reminders</dd></dl>
           </header>
@@ -288,6 +295,26 @@
   </div>
 </section>
 
+<!-- ===== HOW I DECIDE =====
+     The general process behind every product decision: eight steps, one line each, plus a short example.
+     To change a step, edit its <h3> title, the <p> under it, and the example in <p class="dx-eg">. Each number is typed in its own <span class="dx-num">. -->
+<section class="section space-band" id="decisions" data-space aria-labelledby="decisions-title">
+  <div class="wrap">
+    <h2 class="section-title" id="decisions-title">How I Decide</h2>
+    <p class="lead dx-intro">The eight steps I follow on any product decision, from the first signal to how success is measured, each with an example from my own work.</p>
+    <ol class="dx-grid">
+      <li class="dx-card"><span class="dx-num" aria-hidden="true">01</span><h3>Find the Signal</h3><p>I start with what the data or the brief says is happening: a <span class="nowrap">drop-off</span>, a request, a complaint.</p><p class="dx-eg"><span class="dx-eg-label">In practice</span>72% of BhashaNow <span class="nowrap">sign-ups</span> never reached a third conversation.</p></li>
+      <li class="dx-card"><span class="dx-num" aria-hidden="true">02</span><h3>Name the Real Problem</h3><p>I keep asking why until I reach the human reason behind the number, because the fix depends on it.</p><p class="dx-eg"><span class="dx-eg-label">In practice</span>BhashaNow's <span class="nowrap">drop-off</span> was fear of speaking, not a language gap.</p></li>
+      <li class="dx-card"><span class="dx-num" aria-hidden="true">03</span><h3>Know Who It's For</h3><p>I map who is involved, what each is trying to do and what stops them, then decide whom to serve first.</p><p class="dx-eg"><span class="dx-eg-label">In practice</span>GrowthHub had two users: Pine Labs' sales team and the brands they sell to.</p></li>
+      <li class="dx-card"><span class="dx-num" aria-hidden="true">04</span><h3>Prioritise With Criteria</h3><p>I score the options against clear criteria, so the choice is explainable and not just a hunch.</p><p class="dx-eg"><span class="dx-eg-label">In practice</span>Nine industries scored on 12 fit criteria to test where to start.</p></li>
+      <li class="dx-card"><span class="dx-num" aria-hidden="true">05</span><h3>Scope the Smallest Test</h3><p>I cut the idea down to the smallest version that can prove or disprove it quickly.</p><p class="dx-eg"><span class="dx-eg-label">In practice</span>A <span class="nowrap">ten-day</span> pilot instead of a full rollout.</p></li>
+      <li class="dx-card"><span class="dx-num" aria-hidden="true">06</span><h3>Design Around Constraints</h3><p>I work with the limits on data, time and technology rather than wishing them away.</p><p class="dx-eg"><span class="dx-eg-label">In practice</span>No campaign data yet, so rules a rep can explain, not machine learning.</p></li>
+      <li class="dx-card"><span class="dx-num" aria-hidden="true">07</span><h3>Say No Clearly</h3><p>Every yes has a cost, so I write down what stays out of scope and why.</p><p class="dx-eg"><span class="dx-eg-label">In practice</span><span class="nowrap">Low-ticket</span> clients stayed out: their tickets can't pay back targeted acquisition.</p></li>
+      <li class="dx-card"><span class="dx-num" aria-hidden="true">08</span><h3>Define Success First</h3><p>I agree the metric and the decision rule before anything ships, so results aren't argued afterwards.</p><p class="dx-eg"><span class="dx-eg-label">In practice</span>BhashaNow's target: lift activation from 19% to about 23%.</p></li>
+    </ol>
+  </div>
+</section>
+
 <!-- ===== WORK EXPERIENCE ===== -->
 <section class="section" id="experience" aria-labelledby="experience-title">
   <div class="wrap">
@@ -299,7 +326,7 @@
           <h3>Project Manager, Skysecure Technologies</h3>
           <p class="where">Bengaluru (On-site)</p>
           <ul>
-            <li>Traced slow incident resolution to workflow gaps, led engineering to <mark class="hl">build and iterate on an AI agent</mark> that generates root-cause analyses and corrective actions; resolution efficiency rose <strong>40%</strong>.</li>
+            <li>Traced slow incident resolution to workflow gaps and led engineering to <mark class="hl">build and iterate on an AI agent</mark> that generates root-cause analyses and corrective actions; resolution efficiency rose <strong>40%</strong>.</li>
             <li><mark class="hl">Defined requirements and user flows</mark> for an AI ticket-management agent on ManageEngine that cut manual effort by <strong>30%</strong>.</li>
             <li>Set up <mark class="hl">customer feedback loops</mark> and delivery scorecards, replacing ad-hoc check-ins with weekly decision decks that <strong>halved</strong> those calls.</li>
             <li>Took over projects with undefined requirements: interviewed stakeholders, mapped workflows, and turned loose client asks into <mark class="hl">scoped PRDs within a week</mark>, weighing 3–5 tooling options with trade-offs.</li>
@@ -312,7 +339,7 @@
           <h3>Project Manager, Prevaj Consultants</h3>
           <p class="where">Promoted from Project Coordinator to Project Manager in Oct 2023<br>Chennai (Remote)</p>
           <ul>
-            <li>Managed <strong>10+</strong> digital products across e-commerce, analytics, and web apps, <mark class="hl">from problem definition to delivery</mark>.</li>
+            <li>Managed <strong>10+</strong> digital products across <span class="nowrap">e-commerce</span>, analytics, and web apps, <mark class="hl">from problem definition to delivery</mark>.</li>
             <li><mark class="hl">Led cross-functional</mark> engineering, design, and QA teams, translating business problems into <mark class="hl">user stories</mark>, acceptance criteria, and sprint plans in JIRA.</li>
           </ul>
         </div>
@@ -334,8 +361,9 @@
 <!-- ===== SKILLS =====
      Two columns: Product and Design on the left, Data and Delivery on the right.
      tone-saffron, tone-tangerine, tone-blue and tone-navy set each card's colours.
+     Under each group name, <p class="skill-proof"> is one line of evidence from your own work.
      To add a skill, copy one <li> line and change the icon name and the text. -->
-<section class="section section-warm" id="skills" aria-labelledby="skills-title">
+<section class="section space-band" id="skills" data-space aria-labelledby="skills-title">
   <div class="wrap">
     <h2 class="section-title" id="skills-title">Skills</h2>
     <div class="skills">
@@ -343,12 +371,13 @@
         <article class="skill-card tone-saffron" style="--delay: 0s">
           <div class="token-wrap" aria-hidden="true"><div class="skill-token"><svg><use href="#i-bulb"/></svg></div></div>
           <h3>Product</h3>
+          <p class="skill-proof">Built GrowthHub's <span class="nowrap">12-criterion</span> ICP framework and a <span class="nowrap">seven-step</span> pitch that closes on a <span class="nowrap">ten-day</span> pilot.</p>
           <ul class="skill-list">
             <li><span class="skill-ico" aria-hidden="true"><svg><use href="#i-research"/></svg></span>User Research</li>
             <li><span class="skill-ico" aria-hidden="true"><svg><use href="#i-target"/></svg></span>Problem Definition</li>
             <li><span class="skill-ico" aria-hidden="true"><svg><use href="#i-doc"/></svg></span>PRDs</li>
             <li><span class="skill-ico" aria-hidden="true"><svg><use href="#i-checklist"/></svg></span>User Stories and Acceptance Criteria</li>
-            <li><span class="skill-ico" aria-hidden="true"><svg><use href="#i-priority"/></svg></span>Prioritization</li>
+            <li><span class="skill-ico" aria-hidden="true"><svg><use href="#i-priority"/></svg></span>Prioritisation</li>
             <li><span class="skill-ico" aria-hidden="true"><svg><use href="#i-route"/></svg></span>Roadmapping</li>
             <li><span class="skill-ico" aria-hidden="true"><svg><use href="#i-scope"/></svg></span>MVP Scoping</li>
             <li><span class="skill-ico" aria-hidden="true"><svg><use href="#i-flask"/></svg></span>A/B Testing</li>
@@ -360,6 +389,7 @@
         <article class="skill-card tone-tangerine" style="--delay: 0.24s">
           <div class="token-wrap" aria-hidden="true"><div class="skill-token"><svg><use href="#i-pentool"/></svg></div></div>
           <h3>Design</h3>
+          <p class="skill-proof">Owned the user flow and wireframes on DigiHealth, a <span class="nowrap">three-person</span> team project.</p>
           <ul class="skill-list">
             <li><span class="skill-ico" aria-hidden="true"><svg><use href="#i-layout"/></svg></span>Figma: Wireframes, Prototypes, UI/UX</li>
             <li><span class="skill-ico" aria-hidden="true"><svg><use href="#i-code"/></svg></span>HTML/CSS</li>
@@ -370,6 +400,7 @@
         <article class="skill-card tone-blue" style="--delay: 0.12s">
           <div class="token-wrap" aria-hidden="true"><div class="skill-token"><svg><use href="#i-bars"/></svg></div></div>
           <h3>Data &amp; AI</h3>
+          <p class="skill-proof">Shipped two AI agents at Skysecure: +40% resolution efficiency, −30% manual effort.</p>
           <ul class="skill-list">
             <li><span class="skill-ico" aria-hidden="true"><svg><use href="#i-sheet"/></svg></span>Excel: Analysis and Reporting</li>
             <li><span class="skill-ico" aria-hidden="true"><svg><use href="#i-trend"/></svg></span>Google Analytics</li>
@@ -383,6 +414,7 @@
         <article class="skill-card tone-navy" style="--delay: 0.36s">
           <div class="token-wrap" aria-hidden="true"><div class="skill-token"><svg><use href="#i-rocket"/></svg></div></div>
           <h3>Delivery</h3>
+          <p class="skill-proof">Managed 10+ digital products at Prevaj, from problem definition to delivery.</p>
           <ul class="skill-list">
             <li><span class="skill-ico" aria-hidden="true"><svg><use href="#i-cycle"/></svg></span>Agile/Scrum</li>
             <li><span class="skill-ico" aria-hidden="true"><svg><use href="#i-kanban"/></svg></span>JIRA</li>
@@ -404,8 +436,13 @@
     <article class="entry">
       <p class="when">Mar 2026</p>
       <div class="what">
-        <h3>International Certification in Product Management</h3>
+        <h3>International Certificate in Product Management</h3>
         <p class="where">Institute of Product Leadership (IPL)</p>
+        <ul>
+          <li>DigiHealth: a diabetes-care MVP for people with low digital literacy, featured in My Projects.</li>
+          <li>OneStop Home and Zippy Rides: sequenced OneStop Home's marketplace roadmap trust-first, with verified pros and line-item pricing before design and products; prioritised Zippy Rides' carpooling MVP with MoSCoW and user stories, deferring loyalty and in-app chat.</li>
+          <li>GreenKart: positioned against greenwashing distrust and built its go-to-market plan, a Bengaluru-first launch with penetration pricing, a CAC budget, and conversion and repeat-purchase targets.</li>
+        </ul>
         <a class="btn btn-ghost btn-small" href="https://credential.productleadership.com/credential/a75df4ef-9bfa-402a-b789-a74f19d4a1e8" target="_blank" rel="noopener">Verify Credential</a>
       </div>
     </article>
@@ -414,6 +451,9 @@
       <div class="what">
         <h3>Bachelor of Science in Mathematics</h3>
         <p class="where">Guru Nanak College, Chennai</p>
+        <ul>
+          <li>Department Secretary, Event Coordinator, and NSS volunteer; led student teams that planned and ran academic and cultural events.</li>
+        </ul>
       </div>
     </article>
   </div>
@@ -422,7 +462,7 @@
 <!-- ===== CONTACT: HIRE ME ===== -->
 <section class="section section-last" id="contact" aria-labelledby="contact-title">
   <div class="wrap">
-    <div class="contact-card">
+    <div class="contact-card" data-space>
       <span class="orb orb-1" aria-hidden="true"></span>
       <span class="orb orb-2" aria-hidden="true"></span>
       <span class="orb orb-3" aria-hidden="true"></span>
@@ -442,6 +482,7 @@
 
 </main>
 
+<script src="assets/space.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>

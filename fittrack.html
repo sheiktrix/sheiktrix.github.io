@@ -9,31 +9,33 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FitTrack Case Study | Sheik Mohideen A</title>
 <meta name="description" content="How I traced FitTrack's first-week churn to a mismatch between what beginners expect and what the app offers, and proposed a habit-building first week instead of an onboarding-only fix.">
 <meta name="author" content="Sheik Mohideen A">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f2861f">
+<meta name="theme-color" content="#141d31">
 <link rel="canonical" href="https://sheiktrix.github.io/fittrack.html">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://sheiktrix.github.io/fittrack.html">
 <meta property="og:title" content="First-Week Churn Was a Motivation Problem, Not a Tracking Problem">
 <meta property="og:description" content="A product case study by Sheik Mohideen A: why 30% of new users left in week one, and the habit-building first week I'd ship.">
-<meta property="og:image" content="https://sheiktrix.github.io/assets/og-fittrack.jpg">
+<meta property="og:image" content="https://sheiktrix.github.io/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="FitTrack case study by Sheik Mohideen A">
+<meta property="og:image:alt" content="Sheik Mohideen A, Product Management">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://sheiktrix.github.io/assets/og-fittrack.jpg">
+<meta name="twitter:image" content="https://sheiktrix.github.io/assets/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 
-<body>
+<body class="case-page space-top">
 <a class="skip" href="#main">Skip to content</a>
 
 <!-- ===== HEADER & MENU (same as the homepage; links go back to its sections) ===== -->
@@ -63,6 +65,8 @@
 
 <main id="main" class="case">
 
+<!-- ===== SPACE TOP: back link, title, facts and At a Glance sit on the starry navy band ===== -->
+<div class="space-band case-band" data-space>
 <div class="wrap case-top">
   <a class="back-link" href="index.html#projects"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>Back to My Projects</a>
 </div>
@@ -70,7 +74,7 @@
 <!-- ===== SUMMARY ===== -->
 <header class="wrap case-hero">
   <p class="project-meta"><span class="tag">Case Study</span> <span><strong>FitTrack</strong>, First-Week Churn</span></p>
-  <h1 class="case-title">First-Week Churn Was a Motivation Problem, Not a Tracking Problem</h1>
+  <h1 class="case-title"><span class="nowrap">First-Week</span> Churn Was a Motivation Problem, Not a Tracking Problem</h1>
   <p class="case-lead">FitTrack is a mobile app for tracking workouts and health routines. 30% of new users uninstalled it within a week of signing up, and leadership asked for a better onboarding. I compared the users who stay with the users who leave, and argued that the onboarding wasn't the real problem.</p>
   <dl class="case-facts">
     <div><dt>Role</dt><dd>Solo product case study</dd></div>
@@ -88,6 +92,7 @@
     <div class="glance-card"><p class="glance-label">How It's Measured</p><p>The 7-day uninstall rate, backed by 7-day activity and interviews with beginners.</p></div>
   </div>
 </section>
+</div>
 
 <div class="wrap case-layout">
   <nav class="toc" aria-label="On this page">
@@ -108,7 +113,7 @@
     <!-- ===== CONTEXT ===== -->
     <section class="case-section" id="context" aria-labelledby="context-title">
       <h2 class="case-h2" id="context-title">The Brief Asked for a Better Onboarding</h2>
-      <p>The brief was one paragraph: 30% of new users uninstall FitTrack within a week of signing up, and leadership wants to cut that churn by improving the onboarding. As the Associate Product Manager, my task was to analyse the problem, propose a solution and say how I'd measure success, in no more than 10 slides.</p>
+      <p>The brief was one paragraph: 30% of new users uninstall FitTrack within a week of signing up, and leadership wants to cut that churn by improving the onboarding. The brief cast me as the Associate Product Manager: analyse the problem, propose a solution and say how I'd measure success, in no more than 10 slides.</p>
       <figure class="case-figure">
         <div class="share-bar" role="img" aria-label="New users one week after signing up: 70% still have the app, 30% have uninstalled it.">
           <span class="share-seg" style="--w: 70" title="70% of new users still have the app after a week">70%</span>
@@ -121,14 +126,14 @@
       <h3 class="case-h3">Why I Pushed Back on the Brief</h3>
       <p>Onboarding could well be part of it. But 70% of new users go through the same onboarding and stay. So before redesigning it, I wanted to check the other reasons people leave: a gap between what they expected and what they got, performance problems, or a better alternative. I also wanted to know whether FitTrack attracts the right users with the right promise.</p>
       <div class="callout">
-        <p><strong>Start With Timing:</strong> find when first-week churn began to rise, then look at what changed around that time, in the app or in the market.</p>
+        <p><strong>Start With Timing:</strong> check whether first-week churn has risen and when, then look at what changed around that time, in the app or in the market.</p>
       </div>
     </section>
 
     <!-- ===== DISCOVERY ===== -->
     <section class="case-section" id="discovery" aria-labelledby="discovery-title">
       <h2 class="case-h2" id="discovery-title">Ruling Out the Usual Suspects</h2>
-      <p>Before talking to anyone, I listed what could have changed, so each cause can be checked against the date churn began to rise.</p>
+      <p>Before talking to anyone, I listed what could have changed, so each cause can be checked against the churn trend.</p>
       <div class="criteria-grid">
         <div class="criteria"><h4>Users</h4><ul><li>Is churn limited to one segment or demographic?</li><li>Have users reported bugs or issues?</li><li>Is it Android, iOS or both?</li></ul></div>
         <div class="criteria"><h4>Inside the App</h4><ul><li>Did the onboarding steps change?</li><li>Did a new or changed feature ship just before?</li><li>Any new bugs in the latest version?</li><li>Did load or response times get worse?</li><li>Are ads, the store listing or other messaging attracting poor-fit users?</li></ul></div>
@@ -154,7 +159,7 @@
         <li>Send a short survey to people who uninstalled, to test the likely causes at scale.</li>
         <li>Interview a smaller group one-on-one about the patterns the survey shows.</li>
       </ol>
-      <p class="fig-note">For example, if many survey answers say "too many notifications", the interviews ask how people manage notifications from other apps.</p>
+      <p class="fig-note">If many survey answers say "too many notifications", the interviews then ask how people manage notifications from other apps.</p>
       <details class="more">
         <summary>Questions I'd Ask People Who Left</summary>
         <ul>
@@ -286,7 +291,7 @@
           <h3>Next Steps</h3>
           <ul>
             <li>Run the uninstall survey and interviews to confirm the two segments before building.</li>
-            <li>Find when first-week churn began to rise, and check what changed around then.</li>
+            <li>Check whether and when first-week churn rose, and what changed around then.</li>
             <li>Test the habit-building first week against today's in an A/B test.</li>
             <li>Keep the tracking experience intact for the Goal-Oriented Engagers, who already stay.</li>
           </ul>
@@ -309,7 +314,7 @@
 <!-- ===== MORE PROJECTS ===== -->
 <nav class="wrap case-pager" aria-label="More projects">
   <a class="pager-link" href="index.html#snapmint"><small>Previous Project</small><span>Low BNPL Conversion Was a Trust Problem, Not a UX Gap</span></a>
-  <a class="pager-link is-next" href="digihealth.html"><small>Next Project</small><span>Diabetes Care Built Around Missed Follow-Ups and Scattered Records</span></a>
+  <a class="pager-link is-next" href="digihealth.html"><small>Next Project</small><span>Diabetes Care Built Around Missed <span class="nowrap">Follow-Ups</span> and Scattered Records</span></a>
 </nav>
 
 <!-- ===== CONTACT: HIRE ME ===== -->
@@ -335,6 +340,7 @@
 
 </main>
 
+<script src="assets/space.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>
