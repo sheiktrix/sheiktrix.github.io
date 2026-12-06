@@ -5,21 +5,7 @@
    - Case study page styles start at "CASE STUDY PAGES".
    - Scroll animations are at the end, under "SCROLL MOTION".
    ===================================================================== */
-@font-face {
-  font-family: "Archivo";
-  src: url("archivo.woff2") format("woff2");
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
-  font-display: swap;
-}
 /* Tamil text on the BhashaNow page: a small subset of Noto Sans Tamil, loaded only where Tamil appears */
-@font-face {
-  font-family: "Noto Sans Tamil";
-  src: url("noto-sans-tamil.woff2") format("woff2");
-  font-weight: 400;
-  unicode-range: U+0B80-0BFF, U+200C-200D, U+25CC;
-  font-display: swap;
-}
 
 /* ===== DESIGN TOKENS: change the look here ===== */
 :root {
@@ -52,6 +38,11 @@
   --page: 1160px;
   --gutter: clamp(20px, 5vw, 56px);
   --header-h: 68px;
+  /* the navy first screen on the home page (Midnight Hero) */
+  --night: #141d31;          /* the menu and the top of the hero */
+  --night-glow: #26385f;     /* the soft light behind your photo */
+  --night-tagline: #ffb65f;  /* "Where Data Meets the Human Story" on navy */
+  --night-text: #c7cfdf;     /* the intro line on navy */
 }
 
 /* ===== BASE ===== */
@@ -1106,6 +1097,188 @@ mark.hl {
   .skill-list li { display: inline-flex; padding: 5px 11px; border-top: 0; border-radius: 999px; background: var(--chip-bg); font-size: 0.875rem; font-weight: 550; }
   .skill-ico { display: none; }
 }
+/* ===== HOW I DECIDE (home page): eight steps from one project, one line each =====
+   Four across on laptops, two on tablets, one compact column on phones.
+   Class names start with dx- so they can't touch the case study pages. */
+.dx-intro { margin-bottom: clamp(24px, 3vw, 36px); }
+.dx-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 20px); }
+.dx-card { margin: 0; padding: 22px 22px 20px; background: #fff; border: var(--edge); border-radius: 20px; box-shadow: var(--shadow-md); }
+.dx-num { display: block; margin-bottom: 14px; font-size: clamp(1.7rem, 2.4vw, 2.1rem); font-weight: 800; font-stretch: var(--wide); line-height: 1; color: var(--human-deep); font-variant-numeric: tabular-nums; }
+.dx-card h3 { margin-bottom: 8px; font-size: 1.08rem; font-weight: 720; font-stretch: 112%; line-height: 1.25; }
+.dx-card p { margin: 0; font-size: 0.9375rem; line-height: 1.5; color: #4a5570; }
+.dx-cta { margin-top: clamp(22px, 2.6vw, 32px); }
+.dx-eg { margin: 14px 0 0 !important; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 0.875rem !important; line-height: 1.45; color: var(--human-deep) !important; }
+.dx-card > .dx-eg { grid-column: -2 / -1; }
+.dx-eg-label { display: block; margin-bottom: 2px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em; color: var(--muted); }
+@media (max-width: 1080px) { .dx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .dx-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .dx-card { display: grid; grid-template-columns: 2.4em minmax(0, 1fr); column-gap: 12px; padding: 16px 16px 15px; border-radius: 16px; }
+  .dx-num { grid-row: span 2; margin: 1px 0 0; font-size: 1.45rem; }
+  .dx-card h3 { margin-bottom: 4px; }
+  .dx-cta { width: 100%; }
+}
+@media print { .dx-card { box-shadow: none; break-inside: avoid; } }
+
+/* ===== MIDNIGHT HERO (home page): the first screen sits on deep navy =====
+   Only the home page has <body class="home">, so the case study pages keep their white top.
+   The menu is navy while it sits on the hero and turns white once you scroll.
+   Colours: --night, --night-glow, --night-tagline and --night-text in DESIGN TOKENS. */
+.home .hero {
+  color: #fff;
+  background:
+    radial-gradient(62% 78% at 74% 52%, var(--night-glow) 0%, rgba(38, 56, 95, 0) 72%),
+    linear-gradient(180deg, var(--night) 0%, #172036 60%, #111a2e 100%);
+}
+.home .hero::before { background: radial-gradient(44% 62% at 76% 48%, rgba(242, 134, 31, 0.3) 0%, rgba(242, 134, 31, 0) 70%); }
+.home .hero h1 { color: #fff; }
+.home .hero-role { color: #e9edf5; }
+.home .hero-tagline { color: var(--night-tagline); }
+.home .hero-intro { color: var(--night-text); }
+.home .hero :focus-visible { outline-color: var(--night-tagline); }
+.home .hero .btn-primary { background: #fff; color: var(--ink); box-shadow: 0 14px 28px -16px rgba(0, 0, 0, 0.7); }
+.home .hero .btn-primary:hover { background: #f1f4f9; }
+.home .hero .btn-ghost { background: rgba(255, 255, 255, 0.06); color: #fff; border-color: rgba(255, 255, 255, 0.42); box-shadow: none; }
+.home .hero .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); border-color: #fff; }
+.home .portrait-shadow { background: radial-gradient(closest-side, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.18) 55%, rgba(0, 0, 0, 0)); }
+/* the menu: navy on the hero, white once you scroll */
+.space-top .site-header { transition: box-shadow 0.25s ease, background-color 0.25s ease; }
+.space-top .site-header:not(.is-scrolled) { background: var(--night); }
+.space-top .site-header .brand, .space-top .site-nav > a { transition: color 0.25s ease, background-color 0.25s ease; }
+.space-top .site-header:not(.is-scrolled) .brand { color: #fff; }
+@media (min-width: 1024px) {
+  .space-top .site-header:not(.is-scrolled) .site-nav > a:not(.nav-cta) { color: #fff; }
+  .space-top .site-header:not(.is-scrolled) .site-nav .nav-cta { background: #fff; color: var(--ink); }
+  .space-top .site-header:not(.is-scrolled) .site-nav .nav-cta:hover { background: #f1f4f9; }
+}
+html:not(.js) .space-top .site-header:not(.is-scrolled) .site-nav > a:not(.nav-cta) { color: #fff; }
+/* the strip behind a phone's notch matches the menu */
+body.space-top::before { background: var(--night); }
+body.space-top:has(.site-header.is-scrolled)::before { background: #fff; }
+/* phones and tablets: the photo sits above the name, so the glow moves up behind it */
+@media (max-width: 860px) {
+  .home .hero {
+    background:
+      radial-gradient(88% 30% at 50% 32%, var(--night-glow) 0%, rgba(38, 56, 95, 0) 75%),
+      linear-gradient(180deg, var(--night) 0%, #172036 60%, #111a2e 100%);
+  }
+  .home .hero::before { background: radial-gradient(62% 30% at 50% 30%, rgba(242, 134, 31, 0.28) 0%, rgba(242, 134, 31, 0) 72%); }
+}
+/* space: a starfield over the navy, and a belt of rocks around your photo (drawn by the SPACE script in index.html) */
+.starfield { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.home .hero .starfield { z-index: 0; }
+.home .hero-grid { z-index: 1; }
+/* the sky runs up behind the menu: the hero slides under it, and the menu is see-through until you scroll */
+.home .hero { margin-top: calc(-1 * var(--header-h)); padding-top: calc(var(--header-h) + clamp(20px, 4vw, 48px)); }
+.space-top .site-header:not(.is-scrolled) { background: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.home .belt { position: absolute; left: -18%; top: -6%; width: 136%; height: 112%; max-width: none; pointer-events: none; }
+.home .belt-back { z-index: 0; }
+.home .belt-front { z-index: 4; }
+@media print { .starfield, .home .belt { display: none; } }
+
+/* ===== SPACE BANDS: the sky continues through the site =====
+   Sections marked data-space (How I Decide and Skills on the home page, and the top of
+   every case study) sit on deep navy with their own starfield; white cards float on top. */
+.space-band { position: relative; isolation: isolate; overflow: clip; color: #fff;
+  background:
+    radial-gradient(70% 60% at 85% 8%, rgba(38, 56, 95, 0.9) 0%, rgba(38, 56, 95, 0) 70%),
+    linear-gradient(180deg, #111a2e 0%, #172036 50%, #111a2e 100%); }
+.space-band.section { padding-block: clamp(56px, 7vw, 96px); }
+.space-band > .starfield { z-index: -1; }
+.space-band .section-title { color: #fff; }
+.space-band .dx-intro { color: var(--night-text); }
+.space-band .dx-card, .space-band .skill-card, .space-band .glance-card, .space-band .project { color: var(--ink); }
+.space-band .dx-card, .space-band .skill-card { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 22px 44px -22px rgba(0, 0, 0, 0.75); }
+.space-band .dx-cta { background: rgba(255, 255, 255, 0.06); color: #fff; border-color: rgba(255, 255, 255, 0.42); box-shadow: none; }
+.space-band .dx-cta:hover { background: rgba(255, 255, 255, 0.12); border-color: #fff; }
+.space-band .contact-card { background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.14); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  box-shadow: 0 30px 70px -34px rgba(236, 94, 16, 0.45); }
+/* Hire Me: the stars live inside the navy card; the section around it stays white */
+.contact-card > .starfield { position: absolute; inset: 0; z-index: 0; border-radius: inherit; }
+/* case studies: title, facts and At a Glance float in space, under a see-through menu */
+.case-band { margin-top: calc(-1 * var(--header-h)); padding: var(--header-h) 0 clamp(36px, 5vw, 64px); }
+.case-band .back-link, .case-band .project-meta, .case-band .glance-title { color: var(--night-text); }
+.case-band .back-link:hover, .case-band .project-meta strong, .case-band .case-title { color: #fff; }
+.case-band .case-lead { color: #d5dbe8; }
+.case-band .case-facts { border-top-color: rgba(255, 255, 255, 0.16); }
+.case-band .case-facts dt { color: #9fb0cf; }
+.case-band .case-facts dd { color: #fff; }
+.case-band .glance-card { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 22px 44px -22px rgba(0, 0, 0, 0.75); }
+@media print {
+  .space-band { background: none; color: var(--ink); }
+  .space-band .section-title, .case-band .case-title, .case-band .case-facts dd, .case-band .project-meta strong { color: var(--ink); }
+  .space-band .dx-intro, .case-band .case-lead, .case-band .back-link, .case-band .project-meta, .case-band .glance-title, .case-band .case-facts dt { color: var(--muted); }
+  .space-band .contact-card { background: none; border-color: var(--line); color: var(--ink); }
+  .case-band { margin-top: 0; padding-top: 0; }
+}
+
+/* ===== MY PROJECTS: full-width cards, one after another =====
+   Title, description and use cases on the left; The Signal and The Real Problem side by side on the right. */
+.project-grid { grid-template-columns: minmax(0, 1fr); gap: clamp(28px, 3.4vw, 44px); }
+.project-group { gap: clamp(28px, 3.4vw, 44px); }
+.project-group + .project-group { margin-top: clamp(64px, 8vw, 104px); }
+.project { padding: clamp(28px, 4vw, 52px); gap: 28px clamp(36px, 6vw, 72px); }
+.project-body { display: flex; flex-direction: column; align-self: center; }
+.project-body .split { margin-bottom: 0; }
+.project-body .project-cta, .project-body .project-note { align-self: flex-start; margin-top: 28px; }
+.use-cases { margin-top: 20px; }
+
+/* Education: the button sits below its bullet list again */
+#education .what ul + .btn { margin-top: 18px; }
+
+/* ===== BREATHING ROOM: more space between and inside sections, so nothing feels crowded ===== */
+.section { padding-block: clamp(64px, 8.5vw, 120px); }
+.space-band.section { padding-block: clamp(72px, 9vw, 128px); }
+.section-last { padding-bottom: clamp(96px, 11vw, 144px); }
+.section-title { margin-bottom: clamp(36px, 4.5vw, 60px); }
+.lead { line-height: 1.7; }
+.lead + .lead { margin-top: 1.1em; }
+.resume-grid { gap: clamp(40px, 7vw, 104px); }
+.facts div { padding: 18px 0; }
+.dx-grid { gap: clamp(18px, 2.2vw, 28px); }
+.dx-card { padding: 26px 24px 24px; }
+.dx-intro { margin-bottom: clamp(32px, 4vw, 52px); }
+.skills, .skill-col { gap: clamp(22px, 2.6vw, 32px); }
+.entry { padding-bottom: clamp(36px, 4vw, 48px); }
+.entry:last-child { padding-bottom: 0; }
+.hero { padding-bottom: clamp(48px, 7vw, 96px); }
+/* Education leads straight into Hire Me, without a big gap between them */
+#education { padding-bottom: clamp(20px, 2.5vw, 36px); }
+#contact { padding-top: clamp(20px, 2.5vw, 36px); }
+/* My Story leads into My Projects with about half the usual gap: enough room for the heading, no empty band */
+#story { padding-bottom: clamp(24px, 3vw, 44px); }
+#projects { padding-top: clamp(24px, 3vw, 44px); }
+@media (max-width: 560px) {
+  .section { padding-block: 64px; }
+  .space-band.section { padding-block: 72px; }
+  #education { padding-bottom: 20px; }
+  #contact { padding-top: 20px; }
+  #story { padding-bottom: 28px; }
+  #projects { padding-top: 28px; }
+  .project { padding: 24px 20px; }
+  .dx-card { padding: 18px 16px 16px; }
+}
+
+/* small phones: the first-week table (BhashaNow) and the members table (GrowthHub) fit the screen without sideways scrolling */
+@media (max-width: 400px) {
+  .mood th, .mood td { padding: 10px 6px; }
+  .mood .chip { padding-inline: 8px; }
+  .compare th, .compare td { padding-inline: 6px; }
+}
+
+/* printing: dark text on white paper */
+@media print {
+  .home .hero { background: none; color: var(--ink); }
+  .home .hero::before { display: none; }
+  .home .hero h1, .home .hero-role, .home .hero-intro { color: var(--ink); }
+  .home .hero-tagline { color: var(--human-deep); }
+}
+
+/* ===== SKILLS: one line of proof under each group's name, in the card's own colours ===== */
+.skill-proof { grid-column: 1 / -1; margin: 14px 0 2px; padding: 10px 14px; border-radius: 12px; background: var(--chip-bg); color: var(--chip-fg); font-size: 0.9375rem; font-weight: 600; line-height: 1.45; }
+@media (max-width: 560px) { .skill-proof { margin-top: 12px; font-size: 0.875rem; } }
+
 /* ===================================================================
    SCROLL MOTION (every page)
    1 Reading progress line under the menu      5 Charts come alive
