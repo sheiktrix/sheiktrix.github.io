@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<!--
+  DigiHealth case study - Sheik Mohideen A
+  =======================================
+  - This page shares its design with the homepage: assets/site.css and assets/site.js.
+  - Each part is marked with a comment like  ===== THE REAL PROBLEM =====
+    Change the text between the tags; keep the tags themselves.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DigiHealth Case Study | Sheik Mohideen A</title>
+<meta name="description" content="A team case study on diabetes care for people with low digital literacy: research into missed follow-ups and scattered records, and a records-first MVP with reminders, local languages and voice.">
+<meta name="author" content="Sheik Mohideen A">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f2861f">
+<link rel="canonical" href="https://sheiktrix.github.io/digihealth.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sheiktrix.github.io/digihealth.html">
+<meta property="og:title" content="Diabetes Care Built Around Missed Follow-Ups and Scattered Records">
+<meta property="og:description" content="A product case study by Sheik Mohideen A, with Sonali Das and Ashish Sankhua: one place for records, and nudges that fit the day.">
+<meta property="og:image" content="https://sheiktrix.github.io/assets/og-digihealth.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DigiHealth case study by Sheik Mohideen A">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sheiktrix.github.io/assets/og-digihealth.jpg">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ===== HEADER & MENU (same as the homepage; links go back to its sections) ===== -->
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="mark-human" cx="0.36" cy="0.32" r="0.75"><stop offset="0" stop-color="#ffe1a8"/><stop offset="0.55" stop-color="#f29a1f"/><stop offset="1" stop-color="#c45f08"/></radialGradient>
+          <radialGradient id="mark-data" cx="0.36" cy="0.32" r="0.75"><stop offset="0" stop-color="#9fb7e0"/><stop offset="0.6" stop-color="#355c99"/><stop offset="1" stop-color="#243f6b"/></radialGradient>
+        </defs>
+        <circle cx="17" cy="23" r="15" fill="url(#mark-human)"/>
+        <circle cx="34" cy="7" r="4.5" fill="url(#mark-data)"/>
+      </svg>
+      <span>Sheik Mohideen A</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span class="menu-icon" aria-hidden="true"></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Sections">
+      <a href="index.html#story">My Story</a>
+      <a href="index.html#projects" aria-current="page">Projects</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#skills">Skills</a>
+      <a class="nav-cta" href="#contact">Hire Me</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="case">
+
+<div class="wrap case-top">
+  <a class="back-link" href="index.html#projects"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>Back to My Projects</a>
+</div>
+
+<!-- ===== SUMMARY ===== -->
+<header class="wrap case-hero">
+  <p class="project-meta"><span class="tag">Case Study</span> <span><strong>DigiHealth</strong>, Low Digital Literacy</span></p>
+  <h1 class="case-title">Diabetes Care Built Around Missed Follow-Ups and Scattered Records</h1>
+  <p class="case-lead">DigiHealth is a mobile-first app that helps people with type 2 diabetes keep their health records in one place and get timely reminders for medicines, tests and doctor visits. It began as a team project with Sonali Das and Ashish Sankhua. As the team's designer, I owned the user flow and wireframes, and I later reworked the case on my own.</p>
+  <dl class="case-facts">
+    <div><dt>Role</dt><dd>Designer, with Sonali Das (user research) and Ashish Sankhua (scrum master)</dd></div>
+    <div><dt>Users</dt><dd>People with type 2 diabetes in India, many new to apps</dd></div>
+    <div style="grid-column: span 2"><dt>Methods</dt><dd>Interviews, persona, empathy map, value proposition, 5S model, user flow, wireframes</dd></div>
+  </dl>
+</header>
+
+<section class="wrap glance" id="glance" aria-labelledby="glance-title">
+  <h2 class="glance-title" id="glance-title">At a Glance</h2>
+  <div class="glance-grid">
+    <div class="glance-card split-signal"><p class="split-label">The Brief</p><p>Diabetes care for people with low digital literacy.</p></div>
+    <div class="glance-card split-real"><p class="split-label">The Real Problem</p><p>Missed follow-ups and scattered records: reports sit in folders, email and WhatsApp, and reminders live in people's heads.</p></div>
+    <div class="glance-card"><p class="glance-label">What I Proposed</p><p>A records-first MVP: upload and organise reports, get reminders, and share one summary with the doctor, in local languages and by voice.</p></div>
+    <div class="glance-card"><p class="glance-label">How I'd Test It</p><p>Four hypotheses, tested in a pilot with 50–100 patients in three cities.</p></div>
+  </div>
+</section>
+
+<div class="wrap case-layout">
+  <nav class="toc" aria-label="On this page">
+    <p class="toc-title">On This Page</p>
+    <ol>
+      <li><a href="#context">Context</a></li>
+      <li><a href="#discovery">Discovery</a></li>
+      <li><a href="#real-problem">The Real Problem</a></li>
+      <li><a href="#options">Options I Weighed</a></li>
+      <li><a href="#solution">The Solution</a></li>
+      <li><a href="#measured">How It's Measured</a></li>
+      <li><a href="#next">What's Next</a></li>
+    </ol>
+  </nav>
+
+  <div class="case-body">
+
+    <!-- ===== CONTEXT ===== -->
+    <section class="case-section" id="context" aria-labelledby="context-title">
+      <h2 class="case-h2" id="context-title">A Large, Growing Condition Managed From Memory</h2>
+      <p>India has the second-highest number of adults with diabetes in the world. Most diabetes care happens between short doctor visits: patients are expected to track readings, take medicines on time and bring the right reports. The brief was to design diabetes care for people with low digital literacy.</p>
+      <div class="persona-row">
+        <div class="persona">
+          <div class="persona-head">
+            <span class="persona-avatar" aria-hidden="true">A</span>
+            <div><p class="persona-name">Anbu Raj, 47</p><p class="persona-sub">Bengaluru, high-school teacher; type 2 diabetes for five years</p></div>
+          </div>
+          <dl class="empathy">
+            <div><dt>Says</dt><dd>"It's hard to keep track of all my reports."</dd></div>
+            <div><dt>Thinks</dt><dd>"I shouldn't have to rely on memory for something important."</dd></div>
+            <div><dt>Does</dt><dd>Keeps reports in folders, email and WhatsApp</dd></div>
+            <div><dt>Feels</dt><dd>Frustrated by complex apps, guilty when he slips</dd></div>
+          </dl>
+          <p class="persona-note">Illustrative persona, built by the team.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><span class="stat-num">89.8M</span><p>adults in India (aged 20–79) live with diabetes, the second-highest number in the world. 43% of them are undiagnosed.</p><small>IDF Diabetes Atlas, 2025</small></div>
+          <div class="stat"><span class="stat-num">~50%</span><p>is the average adherence to long-term treatment for chronic conditions in developed countries, and it's lower still in developing countries.</p><small>WHO, 2003</small></div>
+          <div class="stat"><span class="stat-num">3–10 min</span><p>per diabetes patient, say physicians at urban primary health centres in Odisha that see 50–150 patients a day.</p><small>Pati et al., BMC Family Practice, 2021</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DISCOVERY ===== -->
+    <section class="case-section" id="discovery" aria-labelledby="discovery-title">
+      <h2 class="case-h2" id="discovery-title">Six Conversations About Diaries, Alarms and Apps</h2>
+      <p>Sonali led the team's user research: six interviews with people managing type 2 diabetes, hypertension or asthma, about how they explore, engage with and what they expect from health tools.</p>
+      <h3 class="case-h3">What the Interviews Showed</h3>
+      <div class="clue-grid">
+        <div class="clue"><strong>"I was writing in a small diary, but I keep forgetting. I tried using an app, but it needed too many steps."</strong><p>Living with type 2 diabetes</p></div>
+        <div class="clue"><strong>"I sometimes miss appointments if it clashes with exams or family things."</strong><p>Living with type 2 diabetes</p></div>
+        <div class="clue"><strong>"I use WhatsApp and YouTube. Apps with too many buttons confuse me."</strong><p>Living with hypertension</p></div>
+        <div class="clue"><strong>"It feels like extra work. I forget, or I think it's not needed if I'm feeling okay."</strong><p>Living with hypertension</p></div>
+      </div>
+      <div class="callout">
+        <p><strong>The Pattern:</strong> people did try, with diaries, home machines and apps. Tracking slipped because it felt like extra work, and apps lost them with too many steps.</p>
+      </div>
+
+      <h3 class="case-h3">Who It Serves</h3>
+      <dl class="tiers" aria-label="Customer segments">
+        <div class="tier is-high"><dt>Primary</dt><dd><span class="tag-chip">Type 2 Diabetes Patients</span></dd></div>
+        <div class="tier is-mid"><dt>Also Served</dt><dd><span class="tag-chip">Caregivers and Family</span><span class="tag-chip">Doctors and Specialists</span></dd></div>
+        <div class="tier"><dt>Partners</dt><dd><span class="tag-chip">Hospitals and Clinics</span><span class="tag-chip">Diagnostic Labs and Pharmacies</span><span class="tag-chip">Health Insurers</span></dd></div>
+        <div class="tier"><dt>Later</dt><dd><span class="tag-chip">Hypertension, Asthma and Other Chronic Conditions</span></dd></div>
+      </dl>
+      <p class="fig-note">Patients come first. Caregivers, doctors and the rest gain when patients keep complete, shareable records.</p>
+
+      <h3 class="case-h3">The Gap in the Market</h3>
+      <table class="compare">
+        <caption>What Existing Apps Miss</caption>
+        <tbody>
+          <tr><th scope="row">Eka Care</th><td>Strong on records and India's ABHA health ID, with a doctor and lab network, but few tools for managing a chronic condition.</td></tr>
+          <tr><th scope="row">CareClinic</th><td>Rich chronic-care tracking and habit tools, but no link to India's health system, and a steep learning curve.</td></tr>
+          <tr class="is-ours"><th scope="row">DigiHealth</th><td>Records, reminders and personal insights in one place, designed for low digital literacy.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ===== THE REAL PROBLEM ===== -->
+    <section class="case-section" id="real-problem" aria-labelledby="problem-title">
+      <h2 class="case-h2" id="problem-title">Missed Follow-Ups and Scattered Records</h2>
+      <p>Type 2 diabetes care breaks down between visits. Records are scattered, follow-ups slip and patients get little guidance they can act on. The result is poorer glucose control, avoidable complications and rushed consultations.</p>
+      <div class="hyp-grid">
+        <div class="hyp">
+          <span class="hyp-id">Cause 1</span>
+          <h4>Scattered Records</h4>
+          <dl>
+            <div><dt>What Happens</dt><dd>Reports sit in paper folders, email and WhatsApp, spread across clinics, labs and hospitals.</dd></div>
+            <div><dt>What It Costs</dt><dd>In a visit of a few minutes, the doctor sees only part of the history.</dd></div>
+          </dl>
+        </div>
+        <div class="hyp">
+          <span class="hyp-id">Cause 2</span>
+          <h4>Missed Follow-Ups</h4>
+          <dl>
+            <div><dt>What Happens</dt><dd>People rely on memory or phone alarms, and logging feels like a chore.</dd></div>
+            <div><dt>What It Costs</dt><dd>Missed doses, tests and appointments weaken glucose control.</dd></div>
+          </dl>
+        </div>
+        <div class="hyp">
+          <span class="hyp-id">Cause 3</span>
+          <h4>No Advice to Act On</h4>
+          <dl>
+            <div><dt>What Happens</dt><dd>Apps show data, not advice, and too many buttons put people off.</dd></div>
+            <div><dt>What It Costs</dt><dd>Patients can't spot trends early or act before things get worse.</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <h3 class="case-h3">The Problem Worth Solving</h3>
+      <blockquote class="hmw"><p>How might we give people with type 2 diabetes one place for their records and timely nudges, without adding work to their day, even if they rarely use apps?</p></blockquote>
+      <dl class="scope-grid">
+        <div><dt>Start With</dt><dd>People with type 2 diabetes in India, and the family who help them.</dd></div>
+        <div><dt>Design For</dt><dd>Low digital literacy: large icons, local languages and voice.</dd></div>
+        <div><dt>Later</dt><dd>Hypertension, asthma and other chronic conditions, and ABHA integration.</dd></div>
+      </dl>
+    </section>
+
+    <!-- ===== OPTIONS I WEIGHED ===== -->
+    <section class="case-section" id="options" aria-labelledby="options-title">
+      <h2 class="case-h2" id="options-title">Why Records Came First</h2>
+      <p>The team's product requirements covered a broad chronic-care platform. For a first version, I kept to the smallest thing worth testing and focused it on type 2 diabetes.</p>
+      <div class="table-wrap">
+        <table class="rice types">
+          <thead><tr><th scope="col">Option</th><th scope="col">What It Does</th><th scope="col">Decision</th></tr></thead>
+          <tbody>
+            <tr><td>A Full Chronic-Care Platform</td><td>Covers diabetes, hypertension and asthma, with tracking, insights, goals and challenges, and telemedicine.</td><td>Kept as the vision: too broad for a first version</td></tr>
+            <tr class="is-park"><td>Insights and an AI Assistant First</td><td>Leads with personal tips and AI-driven insights from day one.</td><td>Later, as the premium plan: insights need complete records first</td></tr>
+            <tr class="is-build"><td>Records and Reminders First</td><td>Upload and organise records, get reminders, and share one summary with the doctor.</td><td>Chosen: it fixes the daily pain first and is quick to test</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <p><strong>Why Records First?</strong> Insights and an AI assistant are only as good as the records behind them, so the records come first.</p>
+      </div>
+    </section>
+
+    <!-- ===== THE SOLUTION ===== -->
+    <section class="case-section" id="solution" aria-labelledby="solution-title">
+      <h2 class="case-h2" id="solution-title">One Place for Records, and Nudges That Fit the Day</h2>
+      <p>The MVP does a few things well, in a way that works for someone who mostly uses WhatsApp and YouTube.</p>
+      <div class="solution-grid">
+        <figure class="phone-fig">
+          <div class="phone">
+            <div class="phone-head"><strong>Home</strong><span class="phone-pill">Tamil · English</span></div>
+            <p class="care-greet">Good Evening, Anbu</p>
+            <div class="care-list">
+              <div class="care-row is-now"><span class="care-time">8:00 PM</span><div><strong>Evening Medicine</strong><small>After dinner</small></div></div>
+              <div class="care-row"><span class="care-time">Sat</span><div><strong>Blood Sugar Test</strong><small>Lab visit, 9:00 AM</small></div></div>
+              <div class="care-row"><span class="care-time">12 Nov</span><div><strong>Doctor Visit</strong><small>Your summary is ready</small></div></div>
+            </div>
+            <div class="care-actions"><span class="care-btn">Upload a Report</span><span class="care-btn is-share">Share With My Doctor</span></div>
+            <p class="care-voice"><span class="care-mic" aria-hidden="true"></span>Tap and Speak to Log Your Sugar</p>
+          </div>
+          <figcaption>Illustrative: the home screen, with reminders, records and voice in one place.</figcaption>
+        </figure>
+        <ol class="steps-list">
+          <li><strong>Upload and Organise Records</strong>Upload lab reports and prescriptions. They're sorted by type and date, and easy to search.</li>
+          <li><strong>Reminders Beyond Medicine</strong>Nudges for medicines, tests, diet and doctor visits, with a calendar view.</li>
+          <li><strong>One Summary for the Doctor</strong>Generate a health report to share at the next visit, so a short consultation starts with the full picture.</li>
+          <li><strong>Easy for Everyone</strong>Large icons, clear buttons, local languages, voice support and a calm, jargon-free tone.</li>
+        </ol>
+      </div>
+
+      <h3 class="case-h3">Four Tabs, Nothing Extra</h3>
+      <div class="hub-grid">
+        <div class="hub"><h4>Home</h4><p>A health snapshot, upcoming reminders, appointments and tests.</p></div>
+        <div class="hub"><h4>Insights</h4><p>Graphs, trends and condition-specific summaries.</p></div>
+        <div class="hub"><h4>Records</h4><p>Upload, categories, filters and search.</p></div>
+        <div class="hub"><h4>Profile</h4><p>Personal details, ABHA settings, and connected apps and devices.</p></div>
+      </div>
+
+      <h3 class="case-h3">Designed With the 5S Model</h3>
+      <ol class="milestones">
+        <li><strong>Strategy</strong><p>Help people with chronic conditions take control of their health data.</p></li>
+        <li><strong>Scope</strong><p>Records, reminders and shareable reports; insights and an AI assistant to follow.</p></li>
+        <li><strong>Structure</strong><p>Four tabs: Home, Insights, Records and Profile.</p></li>
+        <li><strong>Skeleton</strong><p>Wireframes for each tab, with large icons and clear calls to action.</p></li>
+        <li class="is-live"><strong>Surface</strong><p>Calm colours, icons for low-literacy users, local languages and voice.</p></li>
+      </ol>
+      <p class="fig-note">I mapped the user flow in FigJam and built the wireframes in Figma. A landing page explained the key features and invited sign-ups.</p>
+    </section>
+
+    <!-- ===== HOW IT'S MEASURED ===== -->
+    <section class="case-section" id="measured" aria-labelledby="measured-title">
+      <h2 class="case-h2" id="measured-title">Four Hypotheses and a Pilot to Test Them</h2>
+      <p>Each part of the product rests on a hypothesis. A pilot would show which ones hold.</p>
+      <dl class="metric-cards is-four">
+        <div><dt>One Place for Records</dt><dd>With records in one place, patients feel more in control and better prepared for doctor visits.</dd></div>
+        <div><dt>Reminders</dt><dd>Reminders for medicines, diet, tests and appointments help patients manage their condition.</dd></div>
+        <div><dt>Insights</dt><dd>Risk analysis and AI-driven insights encourage preventive action.</dd></div>
+        <div><dt>ABHA Integration</dt><dd>Linking India's ABHA health ID pulls in records from hospitals and clinics.</dd></div>
+      </dl>
+
+      <h3 class="case-h3">The Pilot Plan</h3>
+      <div class="phases">
+        <div class="phase">
+          <h3><small>Phase 1</small>Pre-Launch</h3>
+          <ol>
+            <li><span class="phase-n">1</span><div><strong>Recruit 50–100 Patients</strong><span>People with chronic conditions in Bengaluru, Lucknow and Pune, for real feedback.</span></div></li>
+            <li><span class="phase-n">2</span><div><strong>Build Awareness</strong><span>On health forums and social media.</span></div></li>
+          </ol>
+        </div>
+        <div class="phase">
+          <h3><small>Phase 2</small>Launch</h3>
+          <ol>
+            <li><span class="phase-n">3</span><div><strong>Reward Early Users</strong><span>In-app rewards for the first 1,000 users.</span></div></li>
+            <li><span class="phase-n">4</span><div><strong>Host Community Sessions</strong><span>Webinars and live Q&amp;A.</span></div></li>
+          </ol>
+        </div>
+        <div class="phase">
+          <h3><small>Phase 3</small>Post-Launch</h3>
+          <ol>
+            <li><span class="phase-n">5</span><div><strong>Grow Through Referrals</strong><span>A referral programme.</span></div></li>
+            <li><span class="phase-n">6</span><div><strong>Listen and Measure</strong><span>NPS and feedback surveys.</span></div></li>
+          </ol>
+        </div>
+      </div>
+      <p class="fig-note">Free for everyone at launch. A premium plan would charge only for insights and the AI assistant.</p>
+    </section>
+
+    <!-- ===== WHAT'S NEXT ===== -->
+    <section class="case-section" id="next" aria-labelledby="next-title">
+      <h2 class="case-h2" id="next-title">Refine, Then Pilot</h2>
+      <div class="next-grid">
+        <div class="next-card">
+          <h3>Next Steps</h3>
+          <ul>
+            <li>Test the wireframes with patients and refine them, then pilot in cities with high rates of chronic disease.</li>
+            <li>Find out which report types matter most for treatment.</li>
+            <li>Auto-generate health summaries from uploaded reports.</li>
+            <li>Partner with hospitals and clinics for data, knowing that integrating with their systems can be complex.</li>
+          </ul>
+        </div>
+        <div class="next-card is-risk">
+          <h3>Risks I'd Watch</h3>
+          <ul>
+            <li>Privacy: health data has to stay safe, and patients choose who sees it.</li>
+            <li>Too technical: every extra step loses older and first-time users.</li>
+            <li>Unreliable reminders or insights would break trust fast.</li>
+            <li>Digital fatigue: logging has to feel lighter than a diary.</li>
+            <li>If doctors don't use the app, its value drops, so the summary must be easy to share.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="case-sources">
+        <h3>Sources</h3>
+        <ul>
+          <li>Diabetes in India: <a href="https://diabetesatlas.org/data-by-location/country/india/" target="_blank" rel="noopener">IDF Diabetes Atlas, 11th edition, 2025</a></li>
+          <li>Treatment adherence: World Health Organization, "Adherence to Long-Term Therapies: Evidence for Action", 2003</li>
+          <li>Consultation times: <a href="https://bmcprimcare.biomedcentral.com/articles/10.1186/s12875-021-01454-4" target="_blank" rel="noopener">Pati et al., "Managing diabetes mellitus with comorbidities in primary healthcare facilities in urban settings", BMC Family Practice, 2021</a></li>
+          <li>User research: six interviews by the team</li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- ===== MORE PROJECTS ===== -->
+<nav class="wrap case-pager" aria-label="More projects">
+  <a class="pager-link" href="fittrack.html"><small>Previous Project</small><span>First-Week Churn Was a Motivation Problem, Not a Tracking Problem</span></a>
+  <a class="pager-link is-next" href="index.html#projects"><small>All Projects</small><span>Back to My Projects</span></a>
+</nav>
+
+<!-- ===== CONTACT: HIRE ME ===== -->
+<section class="section section-last" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="contact-card">
+      <span class="orb orb-1" aria-hidden="true"></span>
+      <span class="orb orb-2" aria-hidden="true"></span>
+      <span class="orb orb-3" aria-hidden="true"></span>
+      <h2 class="section-title" id="contact-title">Hire Me</h2>
+      <p class="contact-lead">Hiring a PM who finds the real problem before building the fix? Let's talk. Email is the quickest way to reach me.</p>
+      <a class="contact-email" href="mailto:sheikmohideen2910@gmail.com">sheikmohideen2910<wbr>@gmail.com</a>
+      <div class="actions">
+        <button class="btn btn-primary" type="button" data-copy="sheikmohideen2910@gmail.com">Copy Email</button>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/sheiktrix/" target="_blank" rel="noopener">LinkedIn</a>
+        <!-- Phone number is only shown after a click, so bots can't scrape it. Delete this button to hide it completely. -->
+        <button class="btn btn-ghost" type="button" id="show-phone">Show Phone Number</button>
+      </div>
+      <p class="copy-status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

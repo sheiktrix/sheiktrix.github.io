@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<!--
+  FitTrack case study - Sheik Mohideen A
+  =====================================
+  - This page shares its design with the homepage: assets/site.css and assets/site.js.
+  - Each part is marked with a comment like  ===== THE REAL PROBLEM =====
+    Change the text between the tags; keep the tags themselves.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FitTrack Case Study | Sheik Mohideen A</title>
+<meta name="description" content="How I traced FitTrack's first-week churn to a mismatch between what beginners expect and what the app offers, and proposed a habit-building first week instead of an onboarding-only fix.">
+<meta name="author" content="Sheik Mohideen A">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f2861f">
+<link rel="canonical" href="https://sheiktrix.github.io/fittrack.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sheiktrix.github.io/fittrack.html">
+<meta property="og:title" content="First-Week Churn Was a Motivation Problem, Not a Tracking Problem">
+<meta property="og:description" content="A product case study by Sheik Mohideen A: why 30% of new users left in week one, and the habit-building first week I'd ship.">
+<meta property="og:image" content="https://sheiktrix.github.io/assets/og-fittrack.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FitTrack case study by Sheik Mohideen A">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sheiktrix.github.io/assets/og-fittrack.jpg">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ===== HEADER & MENU (same as the homepage; links go back to its sections) ===== -->
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="mark-human" cx="0.36" cy="0.32" r="0.75"><stop offset="0" stop-color="#ffe1a8"/><stop offset="0.55" stop-color="#f29a1f"/><stop offset="1" stop-color="#c45f08"/></radialGradient>
+          <radialGradient id="mark-data" cx="0.36" cy="0.32" r="0.75"><stop offset="0" stop-color="#9fb7e0"/><stop offset="0.6" stop-color="#355c99"/><stop offset="1" stop-color="#243f6b"/></radialGradient>
+        </defs>
+        <circle cx="17" cy="23" r="15" fill="url(#mark-human)"/>
+        <circle cx="34" cy="7" r="4.5" fill="url(#mark-data)"/>
+      </svg>
+      <span>Sheik Mohideen A</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span class="menu-icon" aria-hidden="true"></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Sections">
+      <a href="index.html#story">My Story</a>
+      <a href="index.html#projects" aria-current="page">Projects</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#skills">Skills</a>
+      <a class="nav-cta" href="#contact">Hire Me</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="case">
+
+<div class="wrap case-top">
+  <a class="back-link" href="index.html#projects"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>Back to My Projects</a>
+</div>
+
+<!-- ===== SUMMARY ===== -->
+<header class="wrap case-hero">
+  <p class="project-meta"><span class="tag">Case Study</span> <span><strong>FitTrack</strong>, First-Week Churn</span></p>
+  <h1 class="case-title">First-Week Churn Was a Motivation Problem, Not a Tracking Problem</h1>
+  <p class="case-lead">FitTrack is a mobile app for tracking workouts and health routines. 30% of new users uninstalled it within a week of signing up, and leadership asked for a better onboarding. I compared the users who stay with the users who leave, and argued that the onboarding wasn't the real problem.</p>
+  <dl class="case-facts">
+    <div><dt>Role</dt><dd>Solo product case study</dd></div>
+    <div><dt>Users</dt><dd>New users in their first week</dd></div>
+    <div style="grid-column: span 2"><dt>Methods</dt><dd>Churn diagnosis, research plan, segmentation, solution design, success metrics</dd></div>
+  </dl>
+</header>
+
+<section class="wrap glance" id="glance" aria-labelledby="glance-title">
+  <h2 class="glance-title" id="glance-title">At a Glance</h2>
+  <div class="glance-grid">
+    <div class="glance-card split-signal"><p class="split-label">The Signal</p><p>30% of new users uninstall within their first week, and the brief asked only for onboarding fixes.</p></div>
+    <div class="glance-card split-real"><p class="split-label">The Real Problem</p><p>Beginners expect the app to motivate them, but it's built to track.</p></div>
+    <div class="glance-card"><p class="glance-label">What I'd Ship</p><p>A habit-building first week: a gentle goal, one micro-habit, a daily streak and short guided content.</p></div>
+    <div class="glance-card"><p class="glance-label">How It's Measured</p><p>The 7-day uninstall rate, backed by 7-day activity and interviews with beginners.</p></div>
+  </div>
+</section>
+
+<div class="wrap case-layout">
+  <nav class="toc" aria-label="On this page">
+    <p class="toc-title">On This Page</p>
+    <ol>
+      <li><a href="#context">Context</a></li>
+      <li><a href="#discovery">Discovery</a></li>
+      <li><a href="#real-problem">The Real Problem</a></li>
+      <li><a href="#options">Options I Weighed</a></li>
+      <li><a href="#solution">The Solution</a></li>
+      <li><a href="#measured">How It's Measured</a></li>
+      <li><a href="#next">What's Next</a></li>
+    </ol>
+  </nav>
+
+  <div class="case-body">
+
+    <!-- ===== CONTEXT ===== -->
+    <section class="case-section" id="context" aria-labelledby="context-title">
+      <h2 class="case-h2" id="context-title">The Brief Asked for a Better Onboarding</h2>
+      <p>The brief was one paragraph: 30% of new users uninstall FitTrack within a week of signing up, and leadership wants to cut that churn by improving the onboarding. As the Associate Product Manager, my task was to analyse the problem, propose a solution and say how I'd measure success, in no more than 10 slides.</p>
+      <figure class="case-figure">
+        <div class="share-bar" role="img" aria-label="New users one week after signing up: 70% still have the app, 30% have uninstalled it.">
+          <span class="share-seg" style="--w: 70" title="70% of new users still have the app after a week">70%</span>
+          <span class="share-seg is-out" style="--w: 30" title="30% of new users uninstall within their first week">30%</span>
+        </div>
+        <p class="share-key" aria-hidden="true"><span>Still Using the App</span><span class="is-out">Uninstalled in Week One</span></p>
+        <figcaption>New users, one week after signing up. The brief gave this one number and no other data.</figcaption>
+      </figure>
+
+      <h3 class="case-h3">Why I Pushed Back on the Brief</h3>
+      <p>Onboarding could well be part of it. But 70% of new users go through the same onboarding and stay. So before redesigning it, I wanted to check the other reasons people leave: a gap between what they expected and what they got, performance problems, or a better alternative. I also wanted to know whether FitTrack attracts the right users with the right promise.</p>
+      <div class="callout">
+        <p><strong>Start With Timing:</strong> find when first-week churn began to rise, then look at what changed around that time, in the app or in the market.</p>
+      </div>
+    </section>
+
+    <!-- ===== DISCOVERY ===== -->
+    <section class="case-section" id="discovery" aria-labelledby="discovery-title">
+      <h2 class="case-h2" id="discovery-title">Ruling Out the Usual Suspects</h2>
+      <p>Before talking to anyone, I listed what could have changed, so each cause can be checked against the date churn began to rise.</p>
+      <div class="criteria-grid">
+        <div class="criteria"><h4>Users</h4><ul><li>Is churn limited to one segment or demographic?</li><li>Have users reported bugs or issues?</li><li>Is it Android, iOS or both?</li></ul></div>
+        <div class="criteria"><h4>Inside the App</h4><ul><li>Did the onboarding steps change?</li><li>Did a new or changed feature ship just before?</li><li>Any new bugs in the latest version?</li><li>Did load or response times get worse?</li><li>Are ads, the store listing or other messaging attracting poor-fit users?</li></ul></div>
+        <div class="criteria"><h4>In the Market</h4><ul><li>Did a new competitor launch?</li><li>Did a rival ship a major feature or a viral campaign?</li><li>Did a rival make its pricing more attractive?</li></ul></div>
+      </div>
+
+      <h3 class="case-h3">Interview Both Groups, Then Compare</h3>
+      <div class="impact-grid">
+        <div class="impact-card">
+          <h4>People Who Stayed (70%)</h4>
+          <p>Who are they, what do they need, and what kept them: features, value, ease of use or how the app made them feel?</p>
+        </div>
+        <div class="impact-card">
+          <h4>People Who Left (30%)</h4>
+          <p>What value or engaging features did they miss?</p>
+        </div>
+      </div>
+      <p class="fig-note">Then compare the two groups on segment, behaviour, expected value, demographics and psychographics. The differences point to the cause.</p>
+
+      <h3 class="case-h3">Reaching People Who Uninstalled</h3>
+      <ol class="steps-list">
+        <li>Spot uninstalls with silent push notifications or a regular check-in from the app.</li>
+        <li>Send a short survey to people who uninstalled, to test the likely causes at scale.</li>
+        <li>Interview a smaller group one-on-one about the patterns the survey shows.</li>
+      </ol>
+      <p class="fig-note">For example, if many survey answers say "too many notifications", the interviews ask how people manage notifications from other apps.</p>
+      <details class="more">
+        <summary>Questions I'd Ask People Who Left</summary>
+        <ul>
+          <li>Walk me through your first week with FitTrack. What did you find yourself doing, and not doing?</li>
+          <li>What was your main goal with FitTrack, and what stopped you from reaching it?</li>
+          <li>Was there anything that confused you or didn't work as you expected?</li>
+          <li>When you decided to stop using FitTrack, what was the final straw?</li>
+          <li>How do you track your fitness today, and what has frustrated you about past tools?</li>
+          <li>If you could change one thing about FitTrack, what would it be?</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- ===== THE REAL PROBLEM ===== -->
+    <section class="case-section" id="real-problem" aria-labelledby="problem-title">
+      <h2 class="case-h2" id="problem-title">Two Different Users, and an App Built for One</h2>
+      <p>My hypothesis: two very different groups, told apart by their first week.</p>
+      <div class="field-grid">
+        <div class="field-card">
+          <h4>The Goal-Oriented Engager</h4>
+          <p class="field-sub">The 70% who stay. Driven by specific, measurable fitness goals.</p>
+          <ul class="field-list">
+            <li><strong>Sees FitTrack As</strong>A tool for progress: tracking achievements, seeing trends, staying accountable.</li>
+            <li><strong>First Week</strong>Logs 3–4 activities and heads straight for workout logs and progress charts.</li>
+            <li><strong>"Aha!" Moment</strong>Logging a first activity and seeing it show up in their stats.</li>
+            <li><strong>Who They Are</strong>More serious about fitness, often used to structured routines.</li>
+          </ul>
+        </div>
+        <div class="field-card is-focus">
+          <h4>The Passive Aspirant</h4>
+          <p class="field-sub">The 30% who leave. Motivated by the idea of being fit, without the habit yet.</p>
+          <ul class="field-list">
+            <li><strong>Sees FitTrack As</strong>A source of motivation and inspiration, not a tool.</li>
+            <li><strong>First Week</strong>Logs one activity or none, and barely touches the tracking features.</li>
+            <li><strong>"Aha!" Moment</strong>Feeling energised or inspired by content. When the first burst of motivation fades, the app gives them nothing to stay for.</li>
+            <li><strong>Who They Are</strong>More true beginners, not yet exercising regularly.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fig-note">The brief had no user data, so these two segments are the hypothesis the interviews would test, and the activity counts are illustrative.</p>
+      <div class="callout">
+        <p><strong>The Gap:</strong> the 70% expect the app to support the motivation they already have. The 30% expect the app to give them motivation.</p>
+        <p><strong>The Root Cause:</strong> not a broken onboarding, but a mismatch between what the app offers and what one segment expects.</p>
+      </div>
+
+      <h3 class="case-h3">Are They the Right Customers?</h3>
+      <p>For today's product, no. It's built for people who already have the habit, and the Passive Aspirant's low engagement isn't what it supports. That leaves two choices: stop attracting beginners, or give them a product that fits.</p>
+
+      <h3 class="case-h3">The Problem Worth Solving</h3>
+      <blockquote class="hmw"><p>How might we help a beginner with no fitness habit find a reason to come back every day of their first week?</p></blockquote>
+      <dl class="scope-grid">
+        <div><dt>Focus On</dt><dd>The Passive Aspirant: beginners who want motivation.</dd></div>
+        <div><dt>What Changes</dt><dd>The first week: goals, one micro-habit, a daily streak and short content.</dd></div>
+        <div><dt>What Stays</dt><dd>Tracking and progress charts for the Goal-Oriented Engagers, who already stay.</dd></div>
+      </dl>
+    </section>
+
+    <!-- ===== OPTIONS I WEIGHED ===== -->
+    <section class="case-section" id="options" aria-labelledby="options-title">
+      <h2 class="case-h2" id="options-title">Three Ways to Cut First-Week Churn</h2>
+      <p>I started where the brief pointed, then followed the research.</p>
+      <div class="table-wrap">
+        <table class="rice types">
+          <thead><tr><th scope="col">Option</th><th scope="col">What It Does</th><th scope="col">Decision</th></tr></thead>
+          <tbody>
+            <tr><td>Goal-Oriented Onboarding</td><td>Asks for a goal right after sign-up (Lose Weight, Build Strength), tours only the features for it, then prompts a first action, such as logging a meal or starting a bodyweight workout.</td><td>Developed, but not enough on its own: it helps people who already have a goal, and they mostly stay anyway</td></tr>
+            <tr class="is-park"><td>Attract Only Goal-Driven Users</td><td>Changes ads and the store listing so fewer beginners sign up.</td><td>Not chosen: it cuts churn by giving up a large, underserved market of beginners</td></tr>
+            <tr class="is-build"><td>A Habit-Building First Week</td><td>Gives beginners a gentle goal, one micro-habit, a daily streak and short guided content.</td><td>Chosen: it fixes the root cause and grows the market</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <p><strong>Why Not Just Fix Onboarding?</strong> A better onboarding helps people who arrive with a goal. The people leaving don't have one yet. They need a reason to come back on day two, not a smoother day one.</p>
+      </div>
+    </section>
+
+    <!-- ===== THE SOLUTION ===== -->
+    <section class="case-section" id="solution" aria-labelledby="solution-title">
+      <h2 class="case-h2" id="solution-title">From Tracking Tool to Daily Coach</h2>
+      <p>For the Passive Aspirant, FitTrack becomes a habit-building app: small daily actions and an instant emotional reward, instead of data they don't care about yet.</p>
+      <div class="solution-grid">
+        <figure class="phone-fig">
+          <div class="phone">
+            <div class="phone-head"><strong>Today</strong><span class="phone-pill">Build a Daily Habit</span></div>
+            <div class="streak-box">
+              <span class="streak-num">3</span>
+              <span class="streak-label">Day Streak</span>
+              <span class="streak-days" aria-label="Three of seven days done"><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i></i><i></i><i></i><i></i></span>
+            </div>
+            <div class="habit-item"><span class="habit-tick" aria-hidden="true"></span><div><strong>Walk for 10 Minutes</strong><small>Today's Micro-Habit: Done</small></div></div>
+            <p class="habit-badge">New Badge: 3 Days in a Row</p>
+            <div class="up-next"><small>Up Next</small><strong>5-Minute Warm-Up</strong></div>
+            <div class="up-next is-challenge"><small>Join a Challenge</small><strong>The 7-Day Walking Challenge</strong></div>
+          </div>
+          <figcaption>Illustrative: a beginner's third day.</figcaption>
+        </figure>
+        <ol class="steps-list">
+          <li><strong>Pick a Gentle Goal</strong>"Start My Journey", "Build a Daily Habit" or "Feel More Energetic": less intimidating than "Lose 10 kg".</li>
+          <li><strong>Set One Micro-Habit</strong>Something as small as "walk for 10 minutes today" or "drink a glass of water after waking up".</li>
+          <li><strong>Grow a Streak</strong>A prominent daily streak counter. Each completed day earns a badge and a short animation. Seeing the streak grow is the new "aha!" moment.</li>
+          <li><strong>Stay for Short Content and Challenges</strong>A 5-minute warm-up, a 10-minute meditation, or a public challenge like "The 7-Day Walking Challenge" for community and friendly competition.</li>
+        </ol>
+      </div>
+
+      <h3 class="case-h3">Why It Should Work</h3>
+      <dl class="metric-cards">
+        <div><dt>Fixes the Root Cause</dt><dd>It meets the Passive Aspirant's real need, shifting FitTrack from a data-tracking tool to an inspirational coach.</dd></div>
+        <div><dt>Uses Habit Psychology</dt><dd>Streaks and small daily wins draw on proven principles of habit formation.</dd></div>
+        <div><dt>Grows the Market</dt><dd>It opens FitTrack to fitness beginners, a large and underserved group.</dd></div>
+      </dl>
+    </section>
+
+    <!-- ===== HOW IT'S MEASURED ===== -->
+    <section class="case-section" id="measured" aria-labelledby="measured-title">
+      <h2 class="case-h2" id="measured-title">Measured by Who's Still There on Day 7</h2>
+      <p>The brief's own number stays the main test, with two checks on whether beginners are actually building the habit.</p>
+      <dl class="metric-cards">
+        <div><dt>Primary Metric</dt><dd>7-day uninstall rate: a significant drop from today's 30%.</dd></div>
+        <div><dt>Engagement</dt><dd>7-day activity rate: the share of new users who complete at least three activities, such as logging a daily win or watching guided content, in their first week.</dd></div>
+        <div><dt>Qualitative</dt><dd>Interviews with new Passive Aspirants: do they find the app "motivating" and "easy to use"?</dd></div>
+      </dl>
+    </section>
+
+    <!-- ===== WHAT'S NEXT ===== -->
+    <section class="case-section" id="next" aria-labelledby="next-title">
+      <h2 class="case-h2" id="next-title">Validate, Then Test</h2>
+      <div class="next-grid">
+        <div class="next-card">
+          <h3>Next Steps</h3>
+          <ul>
+            <li>Run the uninstall survey and interviews to confirm the two segments before building.</li>
+            <li>Find when first-week churn began to rise, and check what changed around then.</li>
+            <li>Test the habit-building first week against today's in an A/B test.</li>
+            <li>Keep the tracking experience intact for the Goal-Oriented Engagers, who already stay.</li>
+          </ul>
+        </div>
+        <div class="next-card is-risk">
+          <h3>Signals I'd Also Watch</h3>
+          <ul>
+            <li>Day 1 and Day 7 retention, to see whether an early habit forms.</li>
+            <li>Onboarding completion rate, to make sure the new first steps don't add friction.</li>
+            <li>A one-question in-app survey a few days after sign-up: "How easy was it to get started with FitTrack?"</li>
+            <li>Support tickets from new users, such as "can't find X" or "how do I do Y".</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- ===== MORE PROJECTS ===== -->
+<nav class="wrap case-pager" aria-label="More projects">
+  <a class="pager-link" href="index.html#snapmint"><small>Previous Project</small><span>Low BNPL Conversion Was a Trust Problem, Not a UX Gap</span></a>
+  <a class="pager-link is-next" href="digihealth.html"><small>Next Project</small><span>Diabetes Care Built Around Missed Follow-Ups and Scattered Records</span></a>
+</nav>
+
+<!-- ===== CONTACT: HIRE ME ===== -->
+<section class="section section-last" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="contact-card">
+      <span class="orb orb-1" aria-hidden="true"></span>
+      <span class="orb orb-2" aria-hidden="true"></span>
+      <span class="orb orb-3" aria-hidden="true"></span>
+      <h2 class="section-title" id="contact-title">Hire Me</h2>
+      <p class="contact-lead">Hiring a PM who finds the real problem before building the fix? Let's talk. Email is the quickest way to reach me.</p>
+      <a class="contact-email" href="mailto:sheikmohideen2910@gmail.com">sheikmohideen2910<wbr>@gmail.com</a>
+      <div class="actions">
+        <button class="btn btn-primary" type="button" data-copy="sheikmohideen2910@gmail.com">Copy Email</button>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/sheiktrix/" target="_blank" rel="noopener">LinkedIn</a>
+        <!-- Phone number is only shown after a click, so bots can't scrape it. Delete this button to hide it completely. -->
+        <button class="btn btn-ghost" type="button" id="show-phone">Show Phone Number</button>
+      </div>
+      <p class="copy-status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

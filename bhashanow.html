@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<!--
+  BhashaNow case study - Sheik Mohideen A
+  ======================================
+  - This page shares its design with the homepage: assets/site.css and assets/site.js.
+  - Each part is marked with a comment like  ===== THE REAL PROBLEM =====
+    Change the text between the tags; keep the tags themselves.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BhashaNow Case Study | Sheik Mohideen A</title>
+<meta name="description" content="How I traced BhashaNow's drop-off to fear rather than language, and designed Safe Start and a 3-Day Starter Path to lift activation from 19% to about 23% of installs.">
+<meta name="author" content="Sheik Mohideen A">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f2861f">
+<link rel="canonical" href="https://sheiktrix.github.io/bhashanow.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sheiktrix.github.io/bhashanow.html">
+<meta property="og:title" content="BhashaNow's Drop-Off Was a Fear Problem, Not a Language Problem">
+<meta property="og:description" content="A product case study by Sheik Mohideen A: where learners drop off, why, and the two changes I'd ship in six weeks.">
+<meta property="og:image" content="https://sheiktrix.github.io/assets/og-bhashanow.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BhashaNow case study by Sheik Mohideen A">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sheiktrix.github.io/assets/og-bhashanow.jpg">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ===== HEADER & MENU (same as the homepage; links go back to its sections) ===== -->
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="mark-human" cx="0.36" cy="0.32" r="0.75"><stop offset="0" stop-color="#ffe1a8"/><stop offset="0.55" stop-color="#f29a1f"/><stop offset="1" stop-color="#c45f08"/></radialGradient>
+          <radialGradient id="mark-data" cx="0.36" cy="0.32" r="0.75"><stop offset="0" stop-color="#9fb7e0"/><stop offset="0.6" stop-color="#355c99"/><stop offset="1" stop-color="#243f6b"/></radialGradient>
+        </defs>
+        <circle cx="17" cy="23" r="15" fill="url(#mark-human)"/>
+        <circle cx="34" cy="7" r="4.5" fill="url(#mark-data)"/>
+      </svg>
+      <span>Sheik Mohideen A</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span class="menu-icon" aria-hidden="true"></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Sections">
+      <a href="index.html#story">My Story</a>
+      <a href="index.html#projects" aria-current="page">Projects</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#skills">Skills</a>
+      <a class="nav-cta" href="#contact">Hire Me</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="case">
+
+<div class="wrap case-top">
+  <a class="back-link" href="index.html#projects"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg>Back to My Projects</a>
+</div>
+
+<!-- ===== SUMMARY ===== -->
+<header class="wrap case-hero">
+  <p class="project-meta"><span class="tag">Case Study</span> <span><strong>BhashaNow</strong>, Activation and Retention</span></p>
+  <h1 class="case-title">BhashaNow's Drop-Off Was a Fear Problem, Not a Language Problem</h1>
+  <p class="case-lead">BhashaNow is an AI tutor for practising spoken English. In three months, 100,000 installs turned into just 2,800 paying learners. I traced where learners drop off and why, and designed the two changes I'd ship in six weeks.</p>
+  <dl class="case-facts">
+    <div><dt>Role</dt><dd>Solo product case study</dd></div>
+    <div><dt>Users</dt><dd>Tier 2/3, Tamil-first learners</dd></div>
+    <div style="grid-column: span 2"><dt>Methods</dt><dd>Funnel analysis, hands-on research, competitive scorecard, RICE, A/B test design</dd></div>
+  </dl>
+</header>
+
+<section class="wrap glance" id="glance" aria-labelledby="glance-title">
+  <h2 class="glance-title" id="glance-title">At a Glance</h2>
+  <div class="glance-grid">
+    <div class="glance-card split-signal"><p class="split-label">The Signal</p><p>72% of sign-ups never reach a third conversation.</p></div>
+    <div class="glance-card split-real"><p class="split-label">The Real Problem</p><p>No safe first step into English. For nervous, Tamil-first beginners, speaking to an AI feels like a test.</p></div>
+    <div class="glance-card"><p class="glance-label">What I'd Ship</p><p>Safe Start, a guided first session that starts in Tamil and ends in spoken English, then a 3-Day Starter Path that brings learners back.</p></div>
+    <div class="glance-card"><p class="glance-label">Expected Impact</p><p>Activation from 19% to about 23% of installs in six weeks, with the same ad spend.</p></div>
+  </div>
+</section>
+
+<div class="wrap case-layout">
+  <nav class="toc" aria-label="On this page">
+    <p class="toc-title">On This Page</p>
+    <ol>
+      <li><a href="#context">Context</a></li>
+      <li><a href="#discovery">Discovery</a></li>
+      <li><a href="#real-problem">The Real Problem</a></li>
+      <li><a href="#options">Options I Weighed</a></li>
+      <li><a href="#solution">The Solution</a></li>
+      <li><a href="#measured">How It's Measured</a></li>
+      <li><a href="#next">What's Next</a></li>
+    </ol>
+  </nav>
+
+  <div class="case-body">
+
+    <!-- ===== CONTEXT ===== -->
+    <section class="case-section" id="context" aria-labelledby="funnel-title">
+      <h2 class="case-h2" id="funnel-title">72% of Sign-Ups Never Reach a Third Conversation</h2>
+      <p>Per 100,000 installs over three months, only 2,800 people pay. The biggest leak sits between sign-up and the third conversation, so that's where I focused. The drop before sign-up is acquisition work, out of scope here.</p>
+      <figure class="case-figure">
+        <div class="funnel" role="img" aria-label="Funnel per 100,000 installs: 100,000 installed, 68,000 signed up, 41,000 started a first conversation, 19,000 completed three conversations, 11,000 active on day 7, 2,800 paid.">
+          <div class="f-row" style="--w: 100%; --i: 0" title="100,000 installed, 100% of installs"><span class="f-label">Installed</span><span class="f-track"><span class="f-bar"></span></span><span class="f-val">100,000<span>100%</span></span></div>
+          <p class="f-drop is-out">32,000 never sign up: acquisition, out of scope</p>
+          <div class="f-row" style="--w: 68%; --i: 1" title="68,000 signed up, 68% of installs"><span class="f-label">Signed Up</span><span class="f-track"><span class="f-bar"></span></span><span class="f-val">68,000<span>68%</span></span></div>
+          <p class="f-drop">27,000 sign up but never start (4 in 10 sign-ups)</p>
+          <div class="f-row is-leak" style="--w: 41%; --i: 2" title="41,000 started a first conversation, 41% of installs"><span class="f-label">Started 1st Conversation</span><span class="f-track"><span class="f-bar"></span></span><span class="f-val">41,000<span>41%</span></span></div>
+          <p class="f-drop">22,000 start but stop before a third (over half of starters)</p>
+          <div class="f-row is-leak" style="--w: 19%; --i: 3" title="19,000 completed three conversations, 19% of installs"><span class="f-label">Completed 3 Conversations</span><span class="f-track"><span class="f-bar"></span></span><span class="f-val">19,000<span>19%</span></span></div>
+          <div class="f-row" style="--w: 11%; --i: 4" title="11,000 active on day 7, 11% of installs"><span class="f-label">Active on Day 7</span><span class="f-track"><span class="f-bar"></span></span><span class="f-val">11,000<span>11%</span></span></div>
+          <div class="f-row" style="--w: 2.8%; --i: 5" title="2,800 paid, 2.8% of installs"><span class="f-label">Paid</span><span class="f-track"><span class="f-bar"></span></span><span class="f-val">2,800<span>2.8%</span></span></div>
+        </div>
+        <figcaption>Per 100,000 installs over three months. Orange marks the leak I focused on.</figcaption>
+      </figure>
+
+      <h3 class="case-h3">Four Clues From the Brief</h3>
+      <div class="clue-grid">
+        <div class="clue"><strong>Tier 2/3 Users Sign Up More but Finish Less</strong><p>Intent is high; the first session fails them.</p></div>
+        <div class="clue"><strong>New Users Feel Intimidated by the AI</strong><p>Fear, not ability, may block the first sentence.</p></div>
+        <div class="clue"><strong>Ads Promise Confidence in 30 Days</strong><p>Users expect a guided path and quick wins.</p></div>
+        <div class="clue"><strong>3+ Conversations Mean Far Better D30</strong><p>The habit forms early, or motivated users simply do both.</p></div>
+      </div>
+      <p class="fig-note">One data gap: the funnel tracks starting a conversation, not finishing one. Week one of the plan adds completion and drop-off by turn.</p>
+    </section>
+
+    <!-- ===== DISCOVERY ===== -->
+    <section class="case-section" id="discovery" aria-labelledby="discovery-title">
+      <h2 class="case-h2" id="discovery-title">Anxious Learners in a Crowded Market</h2>
+      <p>The learner is motivated but scared. Competitors have solved the language barrier, but not the fear.</p>
+
+      <h3 class="case-h3">The Learner</h3>
+      <div class="persona-row">
+        <div class="persona">
+          <div class="persona-head">
+            <span class="persona-avatar" aria-hidden="true">K</span>
+            <div><p class="persona-name">Karthik, 24</p><p class="persona-sub">Trichy, job-seeker</p></div>
+          </div>
+          <dl class="empathy">
+            <div><dt>Says</dt><dd>Wants to sound confident</dd></div>
+            <div><dt>Thinks</dt><dd>Fears sounding foolish</dd></div>
+            <div><dt>Does</dt><dd>Translates, avoids speaking</dd></div>
+            <div><dt>Feels</dt><dd>Motivated but anxious</dd></div>
+          </dl>
+          <p class="persona-note">Illustrative persona, to validate in week-one interviews.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><span class="stat-num">62%</span><p>of Indian English test-takers believe their accent will hurt their score.</p><small>Pearson survey via PTI, 2025</small></div>
+          <div class="stat"><span class="stat-num">57%</span><p>of urban internet users prefer content in Indian languages.</p><small>IAMAI–Kantar, 2024</small></div>
+          <div class="stat"><span class="stat-num">34%</span><p>higher hourly wages for men fluent in English in India; even a little English adds 13%.</p><small>Azam et al., 2013 (2005 survey data)</small></div>
+        </div>
+      </div>
+
+      <h3 class="case-h3">I Became the User</h3>
+      <p>BhashaNow isn't live, so I spent my first 20 minutes as a Tamil-speaking beginner in the two closest real apps. These are observations from one phone, so I treat them as hypotheses to check in BhashaNow's own data.</p>
+      <div class="field-grid">
+        <div class="field-card">
+          <h4>Zinglish</h4>
+          <p class="field-sub">Closest live app. Tamil interface, ₹3 trial.</p>
+          <ul class="field-list">
+            <li class="is-works"><strong>What Works</strong>Tamil from the first screen, one-tap login, and mixed Tamil-English accepted.</li>
+            <li><strong>Pay Before You Speak</strong>₹3 for 3 days, then ₹299, shown before any conversation.</li>
+            <li><strong>The First Win Is a Translation</strong>Tamil in, English text out. Nothing asks you to say it, and one line came back wrong.</li>
+            <li><strong>Recast, Then Stop</strong>The tutor shows the English, then offers more Tamil to translate.</li>
+            <li><strong>A Practice Call That Goes Silent</strong>The daily call sits in Profile, and two answered calls stayed silent.</li>
+          </ul>
+        </div>
+        <div class="field-card">
+          <h4>Supernova</h4>
+          <p class="field-sub">Closest rival. Tamil interface, free tier.</p>
+          <ul class="field-list">
+            <li class="is-works"><strong>Sells Against Fear</strong>Premium promises no judgement, no shaming and no fear, before any lesson.</li>
+            <li><strong>Lesson One Is a Test</strong>"This is a test. I won't correct your mistakes." Then 10 sentences.</li>
+            <li><strong>Spoken, Then Scored</strong>53 English words in 3 minutes, then an 80% score and a list of mistakes.</li>
+            <li><strong>A Streak That Breaks</strong>Daily and streak goals appear right after lesson one. Miss a day and the streak breaks.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">
+        <p><strong>Table Stakes:</strong> Tamil from the first screen, and speaking on day one.</p>
+        <p><strong>BhashaNow's Edge:</strong> a first win that's safe, unscored and forgiving.</p>
+      </div>
+
+      <h3 class="case-h3">The Competitive Map</h3>
+      <p>I scored 11 apps from a nervous, Tamil-first beginner's point of view. Does it start in my language? Does it get me speaking English? Every score has a reason, a source and an evidence label.</p>
+      <figure class="case-figure">
+        <svg class="map-svg" viewBox="0 0 560 420" role="img" aria-labelledby="map-title map-desc">
+          <title id="map-title">Competitive map: starts in my language versus gets me speaking English</title>
+          <desc id="map-desc">Eleven apps scored 0 to 10 on two axes. Supernova scores 10 and 8.3, closest to BhashaNow's proposed position of 10 and 9.2. Zinglish starts in Tamil, scoring 10, but only 5 on speaking. Stimuler, ELSA Speak and Praktika score high on speaking but low on language.</desc>
+          <defs>
+            <radialGradient id="prop-grad" cx="0.36" cy="0.32" r="0.75"><stop offset="0" stop-color="#ffe1a8"/><stop offset="0.55" stop-color="#f29a1f"/><stop offset="1" stop-color="#c45f08"/></radialGradient>
+          </defs>
+          <rect x="70" y="30" width="460" height="330" fill="#fafbfd" stroke="#e2e6ee"/>
+          <rect x="300" y="30" width="230" height="165" fill="#fff4e4"/>
+          <text class="zone-label" x="308" y="47">Both</text>
+          <line class="mid" x1="300" y1="30" x2="300" y2="360"/>
+          <line class="mid" x1="70" y1="195" x2="530" y2="195"/>
+          <text class="tick" x="70" y="378" text-anchor="middle">0</text>
+          <text class="tick" x="300" y="378" text-anchor="middle">5</text>
+          <text class="tick" x="530" y="378" text-anchor="middle">10</text>
+          <text class="tick" x="60" y="364" text-anchor="end">0</text>
+          <text class="tick" x="60" y="199" text-anchor="end">5</text>
+          <text class="tick" x="60" y="34" text-anchor="end">10</text>
+          <text class="axis-title" x="300" y="406" text-anchor="middle">Starts in My Language</text>
+          <text class="axis-title" x="22" y="195" text-anchor="middle" transform="rotate(-90 22 195)">Gets Me Speaking English</text>
+
+          <circle class="dot" cx="70" cy="30" r="6"><title>Stimuler: starts in my language 0, gets me speaking English 10</title></circle><text x="80" y="34">Stimuler</text>
+          <circle class="dot" cx="171.2" cy="56.4" r="6"><title>ELSA Speak: starts in my language 2.2, gets me speaking English 9.2</title></circle><text x="161" y="60" text-anchor="end">ELSA Speak</text>
+          <circle class="dot" cx="221.8" cy="56.4" r="6"><title>Praktika: starts in my language 3.3, gets me speaking English 9.2</title></circle><text x="232" y="60">Praktika</text>
+          <circle class="dot" cx="378.2" cy="66.3" r="6"><title>SpeakX: starts in my language 6.7, gets me speaking English 8.9</title></circle><text x="378" y="88" text-anchor="middle">SpeakX</text>
+          <circle class="dot" cx="70" cy="138.9" r="6"><title>Cambly: starts in my language 0, gets me speaking English 6.7</title></circle><text x="80" y="143">Cambly</text>
+          <circle class="dot" cx="327.6" cy="195" r="6"><title>Duolingo: starts in my language 5.6, gets me speaking English 5</title></circle><text x="317" y="211" text-anchor="end">Duolingo</text>
+          <circle class="dot" cx="272.4" cy="221.4" r="6"><title>Hello English: starts in my language 4.4, gets me speaking English 4.2</title></circle><text x="282" y="226">Hello English</text>
+          <circle class="dot" cx="221.8" cy="221.4" r="6"><title>Josh Skills: starts in my language 3.3, gets me speaking English 4.2</title></circle><text x="212" y="226" text-anchor="end">Josh Skills</text>
+          <circle class="dot" cx="428.8" cy="277.5" r="6"><title>ChatGPT: starts in my language 7.8, gets me speaking English 2.5</title></circle><text x="439" y="282">ChatGPT</text>
+          <circle class="dot" cx="530" cy="86.1" r="6"><title>Supernova: starts in my language 10, gets me speaking English 8.3</title></circle><text class="lbl-strong" x="516" y="91" text-anchor="end">Supernova</text>
+          <circle class="dot dot-tested" cx="530" cy="195" r="6"><title>Zinglish (tested): starts in my language 10, gets me speaking English 5</title></circle><text class="lbl-strong" x="518" y="212" text-anchor="end">Zinglish (Tested)</text>
+          <circle class="ring" cx="530" cy="56.4" r="13"/>
+          <circle cx="530" cy="56.4" r="8" fill="url(#prop-grad)"/>
+          <text class="lbl-prop" x="512" y="45" text-anchor="end">BhashaNow (Proposed)</text>
+        </svg>
+        <p class="map-key" aria-hidden="true"><span class="k-lang">Starts in My Language</span><span class="k-speak">Gets Me Speaking English</span></p>
+        <ul class="map-list" aria-label="Scores out of 10, starts in my language and gets me speaking English">
+          <li><span class="ml-name">BhashaNow<small>Proposed</small></span><span class="ml-bars"><span class="ml-bar is-lang" style="--v: 10"><i></i></span><span>10</span><span class="ml-bar is-speak" style="--v: 9.2"><i></i></span><span>9.2</span></span></li>
+          <li><span class="ml-name">Supernova</span><span class="ml-bars"><span class="ml-bar is-lang" style="--v: 10"><i></i></span><span>10</span><span class="ml-bar is-speak" style="--v: 8.3"><i></i></span><span>8.3</span></span></li>
+          <li><span class="ml-name">SpeakX</span><span class="ml-bars"><span class="ml-bar is-lang" style="--v: 6.7"><i></i></span><span>6.7</span><span class="ml-bar is-speak" style="--v: 8.9"><i></i></span><span>8.9</span></span></li>
+          <li><span class="ml-name">Zinglish<small>Tested</small></span><span class="ml-bars"><span class="ml-bar is-lang" style="--v: 10"><i></i></span><span>10</span><span class="ml-bar is-speak" style="--v: 5"><i></i></span><span>5.0</span></span></li>
+          <li><span class="ml-name">Praktika</span><span class="ml-bars"><span class="ml-bar is-lang" style="--v: 3.3"><i></i></span><span>3.3</span><span class="ml-bar is-speak" style="--v: 9.2"><i></i></span><span>9.2</span></span></li>
+          <li><span class="ml-name">ELSA Speak</span><span class="ml-bars"><span class="ml-bar is-lang" style="--v: 2.2"><i></i></span><span>2.2</span><span class="ml-bar is-speak" style="--v: 9.2"><i></i></span><span>9.2</span></span></li>
+          <li><span class="ml-name">Duolingo</span><span class="ml-bars"><span class="ml-bar is-lang" style="--v: 5.6"><i></i></span><span>5.6</span><span class="ml-bar is-speak" style="--v: 5"><i></i></span><span>5.0</span></span></li>
+          <li><span class="ml-name">ChatGPT</span><span class="ml-bars"><span class="ml-bar is-lang" style="--v: 7.8"><i></i></span><span>7.8</span><span class="ml-bar is-speak" style="--v: 2.5"><i></i></span><span>2.5</span></span></li>
+          <li><span class="ml-name">Stimuler</span><span class="ml-bars"><span class="ml-bar is-lang" style="--v: 0"><i></i></span><span>0</span><span class="ml-bar is-speak" style="--v: 10"><i></i></span><span>10</span></span></li>
+          <li><span class="ml-name">Hello English</span><span class="ml-bars"><span class="ml-bar is-lang" style="--v: 4.4"><i></i></span><span>4.4</span><span class="ml-bar is-speak" style="--v: 4.2"><i></i></span><span>4.2</span></span></li>
+          <li><span class="ml-name">Josh Skills</span><span class="ml-bars"><span class="ml-bar is-lang" style="--v: 3.3"><i></i></span><span>3.3</span><span class="ml-bar is-speak" style="--v: 4.2"><i></i></span><span>4.2</span></span></li>
+          <li><span class="ml-name">Cambly</span><span class="ml-bars"><span class="ml-bar is-lang" style="--v: 0"><i></i></span><span>0</span><span class="ml-bar is-speak" style="--v: 6.7"><i></i></span><span>6.7</span></span></li>
+        </ul>
+        <figcaption>Each app is rated 0–3 on seven criteria and rescaled to 0–10 per axis. My assessment from company sites, app stores, press and hands-on use.</figcaption>
+      </figure>
+      <div class="callout">
+        <p>Most apps either start in your language or get you speaking. Supernova and SpeakX do both, but none showed a confirmed guided first win in session one. That, plus a forgiving first week, is where BhashaNow can stand out.</p>
+      </div>
+    </section>
+
+    <!-- ===== THE REAL PROBLEM ===== -->
+    <section class="case-section" id="real-problem" aria-labelledby="diagnosis-title">
+      <h2 class="case-h2" id="diagnosis-title">No Safe Step Into English</h2>
+      <p>I kept asking why until I reached a cause I could test.</p>
+      <ol class="why-chain">
+        <li><span class="why-tag">Symptom</span><span class="why-text">Only 28% of sign-ups complete three conversations.</span></li>
+        <li><span class="why-tag">Why?</span><span class="why-text">4 in 10 never start the first one.</span></li>
+        <li><span class="why-tag">Why?</span><span class="why-text">Speaking may feel like a test.</span></li>
+        <li><span class="why-tag">Why?</span><span class="why-text">There's no guided way to a first sentence.</span></li>
+        <li class="is-root"><span class="why-tag">To Validate</span><span class="why-text">No safe step from Tamil into English.</span></li>
+      </ol>
+
+      <h3 class="case-h3">Three Hypotheses, Each With a Check</h3>
+      <div class="hyp-grid">
+        <div class="hyp">
+          <span class="hyp-id">H1</span>
+          <h4>It Feels Like a Test</h4>
+          <dl>
+            <div><dt>Check</dt><dd>Do people quit at their first try at speaking?</dd></div>
+            <div><dt>If True</dt><dd>Build Safe Start first.</dd></div>
+            <div><dt>Evidence</dt><dd>Users say they feel intimidated, Tier 2/3 users complete fewer first conversations, and research links speaking anxiety to fear of judgement.</dd></div>
+          </dl>
+        </div>
+        <div class="hyp">
+          <span class="hyp-id">H2</span>
+          <h4>Session One Breaks the Promise</h4>
+          <dl>
+            <div><dt>Check</dt><dd>Do finishers come back, whatever ad they saw?</dd></div>
+            <div><dt>If True</dt><dd>Starter Path first, and align the ads.</dd></div>
+            <div><dt>Evidence</dt><dd>Ads promise confident speaking in 30 days, but my first session in the closest app was translation with no visible path.</dd></div>
+          </dl>
+        </div>
+        <div class="hyp">
+          <span class="hyp-id">H3</span>
+          <h4>Not Tuned to How They Speak</h4>
+          <dl>
+            <div><dt>Check</dt><dd>Do drops follow speech errors, lag or silent calls?</dd></div>
+            <div><dt>If True</dt><dd>Fix recognition and calls instead of the Starter Path.</dd></div>
+            <div><dt>Evidence</dt><dd>In my test, a Tamil line came back wrong and two calls stayed silent. Indic speech recognition reportedly lifted practice about 20% at Supernova.</dd></div>
+          </dl>
+        </div>
+      </div>
+      <p class="fig-note">All three get checked in week one, using existing data, a one-tap exit survey and 15 user calls in Tamil.</p>
+
+      <h3 class="case-h3">The Problem Worth Solving</h3>
+      <blockquote class="hmw"><p>How might we help a nervous first-time learner speak their first English sentences in session one, and come back for two more conversations in their first week?</p></blockquote>
+      <dl class="scope-grid">
+        <div><dt>Activation Means</dt><dd>Three conversations in which the user speaks English, within 7 days. Today: 28% of sign-ups.</dd></div>
+        <div><dt>Start With</dt><dd>Tier 2/3, Tamil-first learners; then Hindi, Telugu and Kannada if it works.</dd></div>
+        <div><dt>Out of Scope</dt><dd>Acquisition, pricing and a full redesign.</dd></div>
+      </dl>
+      <details class="more">
+        <summary>Assumptions I Made</summary>
+        <ul>
+          <li>The funnel is per 100,000 installs over three months: about 5,200 sign-ups a week.</li>
+          <li>The closest live app stands in for BhashaNow, so findings from it are hypotheses.</li>
+          <li>About 15% of activated users pay today; users nudged into activating may pay less.</li>
+          <li>Three or more conversations and D30 retention are linked, not proven cause and effect.</li>
+          <li>The changes are prompt, flow and interface work on the existing AI engine, with no model training.</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- ===== OPTIONS I WEIGHED ===== -->
+    <section class="case-section" id="options" aria-labelledby="priorities-title">
+      <h2 class="case-h2" id="priorities-title">Safe Start First, Starter Path Second</h2>
+      <p>I scored seven ideas with RICE: reach × impact × confidence ÷ effort. Among the builds, Safe Start and a 3-Day Starter Path came out on top. These are my estimates, to refine with week-one data.</p>
+      <div class="table-wrap">
+        <table class="rice">
+          <thead>
+            <tr><th scope="col">Option</th><th scope="col" class="num">Reach<br>(6 Weeks)</th><th scope="col" class="num">Impact<br>(0.25–3)</th><th scope="col" class="num">Confidence</th><th scope="col" class="num">Effort<br>(Weeks)</th><th scope="col" class="num">RICE</th><th scope="col">Decision</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Match Ads to Session One</td><td class="num">46k</td><td class="num">0.5</td><td class="num">50%</td><td class="num">0.5</td><td class="num score">23.0</td><td>In parallel: marketing work</td></tr>
+            <tr class="is-build"><td>Safe Start: Say It Back</td><td class="num">31k</td><td class="num">2</td><td class="num">70%</td><td class="num">4</td><td class="num score">10.9</td><td>Build first</td></tr>
+            <tr class="is-build"><td>3-Day Starter Path</td><td class="num">16k</td><td class="num">1</td><td class="num">60%</td><td class="num">3</td><td class="num score">3.2</td><td>Build second</td></tr>
+            <tr><td>Fix Speech Recognition and Silent Calls</td><td class="num">19k</td><td class="num">2</td><td class="num">40%</td><td class="num">8</td><td class="num score">1.9</td><td>Only if H3 wins in week 1</td></tr>
+            <tr class="is-park"><td>Full Regional-Language Redesign</td><td class="num">31k</td><td class="num">1</td><td class="num">50%</td><td class="num">20</td><td class="num score">0.8</td><td>Park: too big for 6 weeks</td></tr>
+            <tr class="is-park"><td>Paywall or Pricing Changes</td><td class="num">1.3k</td><td class="num">1</td><td class="num">30%</td><td class="num">2</td><td class="num score">0.2</td><td>Park: out of scope</td></tr>
+            <tr class="is-park"><td>Leagues and Leaderboards</td><td class="num">5k</td><td class="num">0.5</td><td class="num">30%</td><td class="num">4</td><td class="num score">0.2</td><td>Park: adds anxiety</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fig-note">Reach is users touched in six weeks; effort is in engineer-weeks.</p>
+      <div class="callout">
+        <p><strong>Why Not the Top Score?</strong> Matching the ads to session one scores highest, but it's marketing work, so it runs alongside the two builds.</p>
+        <p><strong>Plan B:</strong> if H3 wins in week one, the speech fix replaces the Starter Path.</p>
+      </div>
+    </section>
+
+    <!-- ===== THE SOLUTION ===== -->
+    <section class="case-section" id="solution" aria-labelledby="solution-title">
+      <h2 class="case-h2" id="solution-title">Start in Tamil, Finish in English</h2>
+      <p>Today the first session is where the week breaks. Safe Start fixes the first session; the 3-Day Starter Path fixes days two and three and the pay decision.</p>
+      <table class="mood">
+        <caption class="visually-hidden">How the first week feels, today and with the changes</caption>
+        <thead><tr><th scope="col">Moment</th><th scope="col">Today</th><th scope="col">With the Changes</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Sees the Ad</th><td><span class="chip chip-today">Hopeful</span></td><td><span class="chip chip-new">Hopeful</span></td></tr>
+          <tr><th scope="row">Signs Up</th><td><span class="chip chip-today">Curious</span></td><td><span class="chip chip-new">Curious</span></td></tr>
+          <tr class="is-change"><th scope="row">First Session</th><td><span class="chip chip-today">Anxious</span></td><td><span class="chip chip-new">Proud</span></td></tr>
+          <tr class="is-change"><th scope="row">Days 2–3</th><td><span class="chip chip-today">Stuck</span></td><td><span class="chip chip-new">Committed</span></td></tr>
+          <tr class="is-change"><th scope="row">Pay Decision</th><td><span class="chip chip-today">Doubtful</span></td><td><span class="chip chip-new">Confident</span></td></tr>
+        </tbody>
+      </table>
+      <p class="fig-note">Illustrative. "Today" combines the case signals with my hands-on test; the experiment measures the real thing.</p>
+
+      <h3 class="case-h3">Change 1: Safe Start</h3>
+      <div class="solution-grid">
+        <figure class="phone-fig">
+          <div class="phone">
+            <div class="phone-head"><strong>Safe Start</strong><span class="phone-pill">Practice, Not a Test</span></div>
+            <div class="chat">
+              <p class="bubble tutor" lang="ta">வணக்கம்! இது Practice தான், Test இல்ல. உங்க பேர் என்ன?<span class="tr" lang="en">Hello! This is just practice, not a test. What's your name?</span></p>
+              <p class="bubble me" lang="ta">என் பேர் கார்த்திக்.<span class="tr" lang="en">My name is Karthik.</span></p>
+              <p class="bubble tutor" lang="ta">English-ல: "My name is Karthik." இப்போ நீங்க சொல்லுங்க!<span class="tr" lang="en">In English: "My name is Karthik." Now you say it!</span></p>
+              <p class="bubble me is-en">My name is Karthik.</p>
+              <p class="check">Checked for Understanding, Never Scored</p>
+              <p class="bubble tutor" lang="ta">நல்லா புரிஞ்சுது!<span class="tr" lang="en">Understood clearly!</span></p>
+            </div>
+          </div>
+          <figcaption>Session one in Safe Start. English translations added for this page.</figcaption>
+        </figure>
+        <div>
+          <ol class="steps-list">
+            <li>The tutor speaks first, in Tamil, and checks the mic.</li>
+            <li>You introduce yourself, in any language.</li>
+            <li>The tutor shows and speaks the natural English.</li>
+            <li>You say it back. It's checked for understanding, not accent: one gentle retry, never scored.</li>
+            <li>Day 1 win: "6 English sentences", plus a recording of your own voice.</li>
+            <li>One tip for tomorrow: one thing to work on, not a list of mistakes.</li>
+          </ol>
+          <table class="compare">
+            <caption>Session One, Compared</caption>
+            <tbody>
+              <tr><th scope="row">Zinglish</th><td>Translates for you; never asks you to speak</td></tr>
+              <tr><th scope="row">Supernova</th><td>You speak, but in a scored test, corrected later</td></tr>
+              <tr class="is-ours"><th scope="row">Safe Start</th><td>Hear it, say it, a gentle fix, no grade</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3 class="case-h3">Change 2: 3-Day Starter Path</h3>
+      <p>Safe Start gets learners through session one. The Starter Path gives them a reason to come back, with Tamil support fading over three days.</p>
+      <div class="days">
+        <div class="day"><span class="day-n">Day 1</span><h4>Safe Start Win, Then a Plan</h4><p>Pick a daily practice time, with a reminder call and a notification fallback.</p><span class="lang">Tamil First</span></div>
+        <div class="day"><span class="day-n">Day 2</span><h4>Talk About Your Day</h4><p>A 3–5 minute scenario: English first, with Tamil hints.</p><span class="lang">English, Tamil Hints</span></div>
+        <div class="day"><span class="day-n">Day 3</span><h4>Introduce Yourself</h4><p>Hear Day 1 against Day 3, then a plain note in Tamil on the renewal and how to cancel.</p><span class="lang">English, Tamil If Stuck</span></div>
+      </div>
+      <div class="callout">
+        <p><strong>A Forgiving Streak:</strong> a missed day pauses the path and never resets it. Progress counts sentences spoken, not points, and there are no leaderboards in week one, because comparison feeds the fear this design sets out to remove.</p>
+      </div>
+      <h3 class="case-h3">Built for Tamil-First Learners</h3>
+      <p>18% of Indian internet users go online on someone else's phone, and 8 in 10 of them are rural (IAMAI–Kantar, 2025). So the design includes:</p>
+      <ul class="built">
+        <li>A Private Typing Option</li>
+        <li>Voice First, Little Reading</li>
+        <li>Works on Budget Phones and Patchy Networks</li>
+        <li>Tamil at Every Trust Moment</li>
+      </ul>
+    </section>
+
+    <!-- ===== HOW IT'S MEASURED ===== -->
+    <section class="case-section" id="measured" aria-labelledby="success-title">
+      <h2 class="case-h2" id="success-title">Activation From 19% to About 23% in Six Weeks</h2>
+      <h3 class="case-h3">Test Small First, Then a 2×2 With a Holdout</h3>
+      <p>Week one changes only the tutor's opening, for half of new users. It goes ahead if Tier 2/3 first-session completion rises by 3 points or more. From week three, a 2×2 test shows each change's effect and whether they compound.</p>
+      <div class="plan" role="img" aria-label="Six-week plan. Week 1: measure and run the prompt test. Week 2: build Safe Start. Weeks 2 to 3: build the Starter Path. Weeks 3 to 5: Safe Start live test. Weeks 4 to 5: Starter Path live test, completing the 2 by 2. Week 6: decide and roll out. A 10% holdout runs from week 3 to week 10 to read D30.">
+        <div class="plan-weeks"><span></span><div class="wk"><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>W6</span><span>W7–10</span></div></div>
+        <div class="plan-row"><span class="plan-label">Measure + Prompt Test</span><div class="plan-track"><span class="plan-bar is-measure" style="grid-column: 1 / 2"></span></div></div>
+        <div class="plan-row"><span class="plan-label">Build Safe Start</span><div class="plan-track"><span class="plan-bar is-build" style="grid-column: 2 / 3"></span></div></div>
+        <div class="plan-row"><span class="plan-label">Build Starter Path</span><div class="plan-track"><span class="plan-bar is-build" style="grid-column: 2 / 4"></span></div></div>
+        <div class="plan-row"><span class="plan-label">Safe Start Live Test</span><div class="plan-track"><span class="plan-bar is-live" style="grid-column: 3 / 6"></span></div></div>
+        <div class="plan-row"><span class="plan-label">Starter Path Live: Full 2×2</span><div class="plan-track"><span class="plan-bar is-live" style="grid-column: 4 / 6"></span></div></div>
+        <div class="plan-row"><span class="plan-label">Decide and Roll Out</span><div class="plan-track"><span class="plan-bar is-decide" style="grid-column: 6 / 7"></span></div></div>
+        <div class="plan-row"><span class="plan-label">10% Holdout Reads D30</span><div class="plan-track"><span class="plan-bar is-hold" style="grid-column: 3 / 8"></span></div></div>
+      </div>
+      <div class="test-grid">
+        <table class="grid2">
+          <caption>The 2×2 Test</caption>
+          <thead><tr><td></td><th scope="col">Starter Path Off</th><th scope="col">Starter Path On</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Safe Start Off</th><td>Control</td><td>Starter Path Only</td></tr>
+            <tr><th scope="row">Safe Start On</th><td>Safe Start Only</td><td class="is-both">Both</td></tr>
+          </tbody>
+        </table>
+        <div class="test-note">
+          <p>About 2,300 sign-ups per side each week can detect a lift as small as 4 points (28% to 32% of sign-ups); the target is 34%.</p>
+          <p>A 10% holdout gets neither change and runs to week 10, to read D30 and test whether three conversations actually cause retention. Winners roll out to 90% in week 6 if the primary metric rises and the guardrails hold.</p>
+        </div>
+      </div>
+      <dl class="metric-cards">
+        <div><dt>Primary Metric</dt><dd>Share of new sign-ups with three English-speaking conversations in 7 days (today 28%).</dd></div>
+        <div><dt>Early Signals</dt><dd>First English sentence in session one, time to first words, practice time set, calls delivered.</dd></div>
+        <div><dt>Guardrails</dt><dd>Paid conversion, refunds, AI cost per activated user, and English share of speech rising.</dd></div>
+      </dl>
+
+      <h3 class="case-h3">Targets After Six Weeks</h3>
+      <div class="targets" role="img" aria-label="Targets as a share of installs. Activation from 19% to 23%. First conversation from 41% to 48%. Day-7 retention from 11% to 13%.">
+        <div class="t-axis"><span></span><div class="t-scale"><span>0%</span><span>10%</span><span>20%</span><span>30%</span><span>40%</span><span>50%</span></div><span></span></div>
+        <div class="t-row" style="--from: 19; --to: 23" title="Activation: 19% of installs today, target 23%">
+          <div class="t-name"><strong>Activation</strong><small>3 English-speaking conversations in 7 days</small></div>
+          <div class="t-track"><span class="t-line"></span><span class="t-dot is-from"></span><span class="t-dot is-to"></span></div>
+          <div class="t-val">19% → <strong>23%</strong></div>
+        </div>
+        <div class="t-row" style="--from: 41; --to: 48" title="First conversation: 41% of installs today, target 48%">
+          <div class="t-name"><strong>First Conversation</strong><small>Start a first conversation</small></div>
+          <div class="t-track"><span class="t-line"></span><span class="t-dot is-from"></span><span class="t-dot is-to"></span></div>
+          <div class="t-val">41% → <strong>48%</strong></div>
+        </div>
+        <div class="t-row" style="--from: 11; --to: 13" title="Day-7 retention: 11% of installs today, target 13%">
+          <div class="t-name"><strong>Day-7 Retention</strong><small>Still active on day 7</small></div>
+          <div class="t-track"><span class="t-line"></span><span class="t-dot is-from"></span><span class="t-dot is-to"></span></div>
+          <div class="t-val">11% → <strong>13%</strong></div>
+        </div>
+      </div>
+      <p class="fig-note">Shares of installs, for the test cohorts. Paid conversion must hold at 2.8% or better, trending toward about 3.2%, and Tier 2/3 learners' first-session gap with metro users should halve.</p>
+      <div class="impact-grid">
+        <div class="impact-card">
+          <h4>The Business Case</h4>
+          <p>Each extra point of activation means about 150 more payers per 100,000 installs. Four points means about 440–590 more.</p>
+          <p>Same ad spend, about 14–17% lower cost per paying user.</p>
+        </div>
+        <div class="impact-card is-ask">
+          <h4>The Ask</h4>
+          <p>Approve a six-week test with 2 engineers, 1 designer, a part-time analyst and a Tamil copy review. Marketing runs the ad test alongside.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== WHAT'S NEXT ===== -->
+    <section class="case-section" id="next" aria-labelledby="next-title">
+      <h2 class="case-h2" id="next-title">What I'd Watch Next</h2>
+      <div class="next-grid">
+        <div class="next-card">
+          <h3>Next Steps</h3>
+          <ul>
+            <li>Close the data gap in week one: track conversation completion and drop-off by turn, not just starts.</li>
+            <li>Let the data pick the plan: if H3 wins, the speech fix replaces the Starter Path.</li>
+            <li>If it works, extend from Tamil to Hindi, Telugu and Kannada.</li>
+            <li>After launch, track the North Star: weekly active speakers.</li>
+          </ul>
+        </div>
+        <div class="next-card is-risk">
+          <h3>Risks I'd Watch</h3>
+          <ul>
+            <li>Tamil becomes a crutch: English share of speech must rise from conversation one to three.</li>
+            <li>Newly activated users may pay less, so paid conversion is a guardrail and the impact figures are an upper bound.</li>
+            <li>A novelty effect: two full weeks per read, and the holdout reads D30.</li>
+            <li>AI and voice cost: keep the first session short and track cost per activated user.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="case-sources">
+        <h3>Sources</h3>
+        <ul>
+          <li>Accent concerns: <a href="https://news.careers360.com/pearson-survey-report-over-62-percent-indians-feel-their-accent-will-unfairly-impact-english-language-test-score/amp" target="_blank" rel="noopener">Pearson survey via PTI, 2025</a></li>
+          <li>Language preference and shared phones: IAMAI–Kantar Internet in India reports, 2024 and 2025</li>
+          <li>Returns to English: Azam, Chin and Prakash, "The Returns to English-Language Skills in India", 2013</li>
+          <li>Speaking anxiety: Horwitz, Horwitz and Cope, "Foreign Language Classroom Anxiety", 1986</li>
+          <li>Supernova speech recognition: <a href="https://www.sarvam.ai/stories/supernova" target="_blank" rel="noopener">Sarvam case study</a></li>
+          <li>Competitive scores: company sites, app stores, press and a hands-on trial</li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- ===== MORE PROJECTS ===== -->
+<nav class="wrap case-pager" aria-label="More projects">
+  <a class="pager-link" href="index.html#ai-agents"><small>Previous Project</small><span>Two AI Agents That Raised Resolution Efficiency 40% and Cut Manual Effort 30%</span></a>
+  <a class="pager-link is-next" href="index.html#snapmint"><small>Next Project</small><span>Low BNPL Conversion Was a Trust Problem, Not a UX Gap</span></a>
+</nav>
+
+<!-- ===== CONTACT: HIRE ME ===== -->
+<section class="section section-last" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="contact-card">
+      <span class="orb orb-1" aria-hidden="true"></span>
+      <span class="orb orb-2" aria-hidden="true"></span>
+      <span class="orb orb-3" aria-hidden="true"></span>
+      <h2 class="section-title" id="contact-title">Hire Me</h2>
+      <p class="contact-lead">Hiring a PM who finds the real problem before building the fix? Let's talk. Email is the quickest way to reach me.</p>
+      <a class="contact-email" href="mailto:sheikmohideen2910@gmail.com">sheikmohideen2910<wbr>@gmail.com</a>
+      <div class="actions">
+        <button class="btn btn-primary" type="button" data-copy="sheikmohideen2910@gmail.com">Copy Email</button>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/sheiktrix/" target="_blank" rel="noopener">LinkedIn</a>
+        <!-- Phone number is only shown after a click, so bots can't scrape it. Delete this button to hide it completely. -->
+        <button class="btn btn-ghost" type="button" id="show-phone">Show Phone Number</button>
+      </div>
+      <p class="copy-status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
