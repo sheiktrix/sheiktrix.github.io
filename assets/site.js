@@ -407,7 +407,7 @@
   addBand(64, 1.3, 1.66, 0.08, 64, 0.2, false);    // wider band: mostly data
   addBand(22, 1.7, 1.88, 0, 110, 0, true);         // slow outer shell of data, always behind the photo
 
-  let w = 0, h = 0, dpr = 1, cx = 0, cy = 0, R = 1;
+  let w = 0, h = 0, dpr = 1, cx = 0, cy = 0, R = 1, orbitSpeed = 1;
   const layout = () => {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     w = back.clientWidth;
@@ -416,6 +416,7 @@
     cx = stage.offsetLeft + stage.offsetWidth / 2 - back.offsetLeft;
     cy = stage.offsetTop + stage.offsetHeight * DISC_Y - back.offsetTop;
     R = Math.max(stage.offsetWidth * DISC_R, 1);
+    orbitSpeed = Math.min(Math.max(150 / R, 1), 1.7);   // smaller orbit on phones: turn faster so it doesn't feel sluggish
   };
 
   let yaw = 0, pitch = 0, aimYaw = 0, aimPitch = 0;
@@ -459,7 +460,7 @@
     for (const p of points) {
       const k = still ? 1 : easeOut(Math.min(Math.max((t - p.delay) / 1.4, 0), 1));
       if (k <= 0) continue;
-      const a = p.angle + t * p.speed;
+      const a = p.angle + t * p.speed * orbitSpeed;
       const rr = p.r * R * (0.55 + 0.45 * k);   // points open out from the photo on load
       let x, y, z;
       if (p.shell) {

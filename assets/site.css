@@ -1164,17 +1164,14 @@ body.space-top:has(.site-header.is-scrolled)::before { background: #fff; }
   }
   .home .hero::before { background: radial-gradient(62% 30% at 50% 30%, rgba(242, 134, 31, 0.28) 0%, rgba(242, 134, 31, 0) 72%); }
 }
-/* space: a starfield over the navy, and a belt of rocks around your photo (drawn by the SPACE script in index.html) */
+/* space: a starfield over the navy, (drawn by the SPACE script in index.html) */
 .starfield { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .home .hero .starfield { z-index: 0; }
 .home .hero-grid { z-index: 1; }
 /* the sky runs up behind the menu: the hero slides under it, and the menu is see-through until you scroll */
 .home .hero { margin-top: calc(-1 * var(--header-h)); padding-top: calc(var(--header-h) + clamp(20px, 4vw, 48px)); }
 .space-top .site-header:not(.is-scrolled) { background: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
-.home .belt { position: absolute; left: -18%; top: -6%; width: 136%; height: 112%; max-width: none; pointer-events: none; }
-.home .belt-back { z-index: 0; }
-.home .belt-front { z-index: 4; }
-@media print { .starfield, .home .belt { display: none; } }
+@media print { .starfield { display: none; } }
 
 /* ===== SPACE BANDS: the sky continues through the site =====
    Sections marked data-space (How I Decide and Skills on the home page, and the top of
@@ -1258,6 +1255,20 @@ body.space-top:has(.site-header.is-scrolled)::before { background: #fff; }
   #projects { padding-top: 28px; }
   .project { padding: 24px 20px; }
   .dx-card { padding: 18px 16px 16px; }
+}
+
+/* How I Decide: each "In practice" example sits in a warm box at the foot of its card,
+   so a first-time visitor spots the real example under every step */
+.dx-eg { margin: 16px 0 0 !important; padding: 12px 13px 13px; border-top: 0; border-radius: 12px; background: #fff4e6; font-size: 0.875rem !important; line-height: 1.5; color: #2b3550 !important; }
+.dx-card p, .project-desc, .split p { text-wrap: pretty; }
+.dx-eg-label { margin-bottom: 4px; font-size: 0.6875rem; font-weight: 760; letter-spacing: 0.09em; text-transform: uppercase; color: var(--human-deep); }
+/* wider screens: titles, text and examples line up across each row of cards */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 561px) {
+    .dx-grid { row-gap: 0; margin-bottom: calc(-1 * clamp(18px, 2.2vw, 28px)); }
+    .dx-card { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-row: span 4; row-gap: 0; margin-bottom: clamp(18px, 2.2vw, 28px); }
+    .dx-card > .dx-eg { grid-column: 1; }
+  }
 }
 
 /* small phones: the first-week table (BhashaNow) and the members table (GrowthHub) fit the screen without sideways scrolling */

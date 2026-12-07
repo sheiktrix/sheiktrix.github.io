@@ -1,14 +1,17 @@
 /* ===== SPACE: the starry sky that runs through the portfolio =====
    Any element with the data-space attribute gets its own sky: stars at three depths that twinkle,
-   a soft nebula, and the occasional shooting star. The homepage hero also gets a ring of rocks and
-   dust orbiting your photo, passing behind it on the far side and in front of it on the near side.
+   a soft nebula, and the occasional shooting star.
    - With "reduce motion" on, every sky is drawn once and stays still.
    - A sky only animates while it is on screen and the tab is open, so the site stays fast.
    - Everything is added by this script: without it, the sections are plain navy. */
 (() => {
   if (!window.HTMLCanvasElement) return;
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  const phone = window.matchMedia('(max-width: 760px)').matches;
+  // phones: a slightly softer sky, redrawn 30 times a second (twinkling looks the same), so the orbit stays smooth
+  const DPR = Math.min(window.devicePixelRatio || 1, phone ? 1.5 : 2);
+  const SKY_STEP = phone ? 32 : 0;
+  let lastSky = -1e9;
   const skies = [];
 
   const canvas = (cls, parent, before) => {
@@ -25,7 +28,7 @@
     const warm = el.dataset.space === 'warm';           // the hero gets an orange glow near the photo
     const cv = canvas('starfield', el);
     const ctx = cv.getContext('2d');
-    const sky = { el, onScreen: false, stars: [], neb: null, W: 0, H: 0, mx: 0, my: 0, tx: 0, ty: 0, meteor: null, last: 0, gap: 2500 + index * 1700 };
+    const sky = { el, onScreen: false, stars: [], near: [], far: null, neb: null, W: 0, H: 0, mx: 0, my: 0, tx: 0, ty: 0, meteor: null, last: 0, gap: 2500 + index * 1700 };
 
     sky.fit = () => {
       const r = el.getBoundingClientRect();
@@ -48,6 +51,18 @@
       cloud(W * (0.55 + rnd() * 0.35), H * (0.6 + rnd() * 0.3), big * 0.4, 'rgba(112, 72, 150, 0.16)');
       if (warm) cloud(W * (wide ? 0.72 : 0.5), H * (wide ? 0.5 : 0.3), big * 0.3, 'rgba(242, 134, 31, 0.10)');
       else cloud(W * (0.2 + rnd() * 0.6), H * rnd(), big * 0.25, 'rgba(242, 134, 31, 0.06)');
+      // far stars all drift together, so they are painted once onto their own layer and slid each frame
+      sky.far = document.createElement('canvas');
+      sky.far.width = cv.width; sky.far.height = cv.height;
+      const f = sky.far.getContext('2d');
+      f.setTransform(DPR, 0, 0, DPR, 0, 0);
+      for (const st of sky.stars) {
+        if (st.layer) continue;
+        f.globalAlpha = st.a * 0.82;
+        f.fillStyle = st.amber ? '#ffcf8f' : '#e6ecff';
+        f.beginPath(); f.arc(st.x * W, st.y * H, st.r, 0, 6.283); f.fill();
+      }
+      sky.near = sky.stars.filter((st) => st.layer);
     };
 
     sky.draw = (t) => {
@@ -59,7 +74,8 @@
       // as the section scrolls past, near stars move faster than far ones
       const r = el.getBoundingClientRect();
       const pass = (r.top + r.height / 2 - innerHeight / 2) / Math.max(innerHeight, 1);
-      for (const s of sky.stars) {
+      if (sky.far) ctx.drawImage(sky.far, sky.mx * 4, sky.my * 4 + pass * 12, W, H);
+      for (const s of sky.near) {
         const depth = [4, 10, 20][s.layer];
         const x = s.x * W + sky.mx * depth;
         const y = s.y * H + sky.my * depth + pass * depth * 3;
@@ -102,118 +118,13 @@
     return sky;
   }
 
-  // ---------- the ring of rocks and dust around your photo (homepage only) ----------
-  function Ring(visual) {
-    const back = canvas('belt belt-back', visual);
-    const front = canvas('belt belt-front', visual, null);
-    const cb = back.getContext('2d'), cf = front.getContext('2d');
-    const ring = { el: visual, onScreen: false, rocks: [], dust: [], BW: 0, BH: 0 };
-    ring.fit = () => {
-      const b = back.getBoundingClientRect();
-      ring.BW = b.width; ring.BH = b.height;
-      for (const c of [back, front]) { c.width = Math.max(1, ring.BW * DPR); c.height = Math.max(1, ring.BH * DPR); }
-      const rnd = random(31), small = innerWidth < 600;
-      ring.dust = Array.from({ length: small ? 90 : 160 }, () => ({ angle: rnd() * 6.283, lane: 0.86 + rnd() * 0.3, lift: (rnd() - 0.5) * 0.05, r: 0.5 + rnd() * 1.1, a: 0.3 + rnd() * 0.5 }));
-      const n = small ? 16 : 26;
-      const scale = ring.BW / 520;
-      ring.rocks = Array.from({ length: n }, (_, i) => {
-        const size = (3.5 + rnd() * rnd() * 13) * scale;
-        return { angle: (i / n) * 6.283 + rnd() * 0.35, lane: 0.92 + rnd() * 0.22, lift: (rnd() - 0.5) * 0.08,
-                 size, spin: (rnd() - 0.5) * 0.7, rot: rnd() * 6.28, ...rockSprite(size * 1.15, rnd) };
-      });
-    };
-    // one rock, drawn once: a lumpy rounded outline, a dusty grey-brown surface, speckles and a few craters.
-    // Light and shadow are added each frame (in draw), so they stay on the side facing your photo as it tumbles.
-    function rockSprite(maxR, rnd) {
-      const px = Math.ceil(maxR * 2.4 * DPR) + 4, sp = document.createElement('canvas');
-      sp.width = sp.height = px;
-      const c = sp.getContext('2d'), mid = px / 2, R = maxR * DPR;
-      const pts = 11 + Math.floor(rnd() * 5);
-      const radii = Array.from({ length: pts }, () => 0.72 + rnd() * 0.3);
-      const squash = 0.72 + rnd() * 0.25;                       // most asteroids are longer than they are wide
-      const at = (i) => { const th = (i / pts) * 6.283, r = radii[i % pts] * R; return [mid + Math.cos(th) * r, mid + Math.sin(th) * r * squash]; };
-      const outline = (ctx) => {
-        ctx.beginPath();
-        for (let i = 0; i <= pts; i++) {                        // curves through the midpoints: rounded, not faceted
-          const [x1, y1] = at(i), [x2, y2] = at(i + 1);
-          const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
-          i ? ctx.quadraticCurveTo(x1, y1, mx, my) : ctx.moveTo(mx, my);
-        }
-        ctx.closePath();
-      };
-      const base = 74 + Math.floor(rnd() * 26), warm = rnd() < 0.5 ? 8 : 0;
-      outline(c);
-      c.fillStyle = `rgb(${base + warm}, ${base - 4}, ${base - 10 - warm})`;
-      c.fill();
-      c.save(); outline(c); c.clip();
-      for (let k = 0; k < R * R * 0.35; k++) {                  // grain: fine light and dark specks
-        const v = rnd() < 0.5 ? 0 : 255;
-        c.fillStyle = `rgba(${v}, ${v}, ${v}, ${0.05 + rnd() * 0.09})`;
-        c.fillRect(mid - R + rnd() * R * 2, mid - R + rnd() * R * 2, DPR * (0.6 + rnd()), DPR * (0.6 + rnd()));
-      }
-      const craters = R > 7 * DPR ? 2 + Math.floor(rnd() * 3) : 1;
-      for (let k = 0; k < craters; k++) {                       // craters: a dark bowl with a faint lit lip
-        const cr = R * (0.12 + rnd() * 0.18), cx = mid + (rnd() - 0.5) * R * 1.0, cy = mid + (rnd() - 0.5) * R * 0.8;
-        const g = c.createRadialGradient(cx - cr * 0.2, cy - cr * 0.2, cr * 0.1, cx, cy, cr);
-        g.addColorStop(0, 'rgba(20, 18, 20, 0.55)'); g.addColorStop(0.75, 'rgba(20, 18, 20, 0.25)'); g.addColorStop(1, 'rgba(255, 245, 230, 0.10)');
-        c.fillStyle = g; c.beginPath(); c.arc(cx, cy, cr, 0, 6.283); c.fill();
-      }
-      c.restore();
-      const lit = document.createElement('canvas'); lit.width = lit.height = px;
-      return { sprite: sp, lit, half: px / 2 / DPR };
-    }
-    ring.draw = (t) => {
-      const { BW, BH } = ring, sec = t / 1000;
-      const cx = BW / 2, cy = BH * 0.5, rx = BW * 0.44, ry = BH * 0.14, tilt = -0.22;
-      const turn = still.matches ? 0 : sec * 0.09;
-      for (const c of [cb, cf]) { c.setTransform(DPR, 0, 0, DPR, 0, 0); c.clearRect(0, 0, BW, BH); }
-      const place = (ang, lane, lift) => {
-        const ex = Math.cos(ang) * rx * lane, ey = Math.sin(ang) * ry * lane + lift * BH;
-        return [cx + ex * Math.cos(tilt) - ey * Math.sin(tilt), cy + ex * Math.sin(tilt) + ey * Math.cos(tilt)];
-      };
-      for (const d of ring.dust) {
-        const ang = d.angle + turn * 1.15, [x, y] = place(ang, d.lane, d.lift);
-        const near = Math.sin(ang), c = near > 0 ? cf : cb;
-        c.globalAlpha = d.a * (0.45 + 0.55 * (near + 1) / 2);
-        c.fillStyle = d.a > 0.65 ? '#ffd2a0' : '#c9d3ee';
-        c.beginPath(); c.arc(x, y, d.r, 0, 6.283); c.fill();
-      }
-      cb.globalAlpha = 1; cf.globalAlpha = 1;
-      for (const r of ring.rocks) {
-        const a = r.angle + turn, [x, y] = place(a, r.lane, r.lift);
-        const near = Math.sin(a), c = near > 0 ? cf : cb;
-        const k = 0.78 + 0.3 * near;                            // nearer rocks look a little bigger
-        // tumble the rock on its own small canvas, then add light and shadow there
-        const L = r.lit.getContext('2d'), P = r.lit.width, m = P / 2;
-        L.setTransform(1, 0, 0, 1, 0, 0); L.globalCompositeOperation = 'source-over'; L.clearRect(0, 0, P, P);
-        L.translate(m, m); L.rotate(r.rot + (still.matches ? 0 : sec * r.spin)); L.drawImage(r.sprite, -m, -m);
-        L.setTransform(1, 0, 0, 1, 0, 0); L.globalCompositeOperation = 'source-atop';
-        const lx = cx - x, ly = cy - y, d = Math.hypot(lx, ly) || 1, ux = lx / d, uy = ly / d;   // towards your photo
-        const R = m * 0.85;
-        const sh = L.createLinearGradient(m + ux * R, m + uy * R, m - ux * R, m - uy * R);
-        sh.addColorStop(0, 'rgba(0, 0, 0, 0)'); sh.addColorStop(0.45, 'rgba(6, 8, 16, 0.25)'); sh.addColorStop(1, 'rgba(6, 8, 16, 0.88)');
-        L.fillStyle = sh; L.fillRect(0, 0, P, P);
-        const hl = L.createRadialGradient(m + ux * R * 0.55, m + uy * R * 0.55, 0, m + ux * R * 0.55, m + uy * R * 0.55, R * 1.1);
-        hl.addColorStop(0, 'rgba(255, 196, 140, 0.42)'); hl.addColorStop(0.5, 'rgba(255, 196, 140, 0.12)'); hl.addColorStop(1, 'rgba(255, 196, 140, 0)');
-        L.fillStyle = hl; L.fillRect(0, 0, P, P);
-        c.globalAlpha = near > 0 ? 1 : 0.55 + 0.35 * (near + 1);     // the far side of the ring is dimmer
-        const h = r.half * k;
-        c.drawImage(r.lit, x - h, y - h, h * 2, h * 2);
-      }
-      cb.globalAlpha = 1; cf.globalAlpha = 1;
-    };
-    return ring;
-  }
-
   document.querySelectorAll('[data-space]').forEach((el, i) => skies.push(Sky(el, i)));
-  const visual = document.querySelector('.hero[data-space] .hero-visual');
-  if (visual) skies.push(Ring(visual));
   if (!skies.length) return;
 
   let frame = 0;
   const anyOn = () => skies.some((s) => s.onScreen);
   const tick = (t) => {
-    for (const s of skies) if (s.onScreen) s.draw(t);
+    if (t - lastSky >= SKY_STEP) { lastSky = t; for (const s of skies) if (s.onScreen) s.draw(t); }
     frame = !still.matches && !document.hidden && anyOn() ? requestAnimationFrame(tick) : 0;
   };
   const start = () => { if (!frame && !still.matches && !document.hidden && anyOn()) frame = requestAnimationFrame(tick); };
