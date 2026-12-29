@@ -495,7 +495,8 @@
     draw(now);
     frame = onScreen && !reduceMotion.matches ? requestAnimationFrame(tick) : 0;
   };
-  const start = () => { if (!frame && onScreen && !reduceMotion.matches) frame = requestAnimationFrame(tick); };
+  let ready = false;   // the orbit opens out once the page has loaded and settled, so it never slows the first view
+  const start = () => { if (ready && !frame && onScreen && !reduceMotion.matches) frame = requestAnimationFrame(tick); };
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; if (onScreen) start(); }).observe(fig);
   }
@@ -506,5 +507,7 @@
     reduceMotion.addEventListener('change', () => { started = performance.now(); refit(); start(); });
   }
   refit();
-  start();
+  const go = () => { ready = true; started = performance.now(); start(); };
+  const settle = () => ('requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1000 }) : setTimeout(go, 200));
+  if (document.readyState === 'complete') settle(); else window.addEventListener('load', settle, { once: true });
 })();

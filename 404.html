@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!--
+  Sheik Mohideen A - "page not found"
+  GitHub Pages shows this page for any address on the site that doesn't exist.
+  Links and files use paths that start with "/", so it works at any depth (for example /old/link).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page Not Found | Sheik Mohideen A</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#141d31">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .lost { display: grid; place-items: center; min-height: 100vh; min-height: 100svh; margin-top: calc(-1 * var(--header-h)); padding: calc(var(--header-h) + 40px) 0 64px; text-align: center; background: radial-gradient(120% 90% at 50% 100%, var(--night-glow), var(--night) 62%); }
+  .lost-inner { max-width: 640px; }
+  .lost-code { margin: 0 0 12px; font-weight: 800; font-stretch: 125%; font-size: clamp(4rem, 14vw, 7.5rem); line-height: 1; letter-spacing: -0.02em; background: linear-gradient(180deg, #ffe1a8, #f29a1f 60%, #c45f08); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lost h1 { margin: 0 0 14px; color: #fff; font-weight: 760; font-stretch: 112%; font-size: clamp(1.6rem, 4.2vw, 2.4rem); line-height: 1.15; }
+  .lost p.lost-text { margin: 0 auto 28px; color: var(--night-text); font-size: 1.0625rem; max-width: 46ch; }
+  .lost .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .lost .btn-primary { background: #fff; color: var(--ink); box-shadow: 0 14px 28px -16px rgba(0, 0, 0, 0.7); }
+  .lost .btn-primary:hover { background: #f1f4f9; }
+  .lost .btn-ghost { background: rgba(255, 255, 255, 0.06); color: #fff; border-color: rgba(255, 255, 255, 0.42); box-shadow: none; }
+  .lost .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); border-color: #fff; }
+  .lost :focus-visible { outline-color: var(--night-tagline); }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="case-page space-top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="mark-human" cx="0.36" cy="0.32" r="0.75"><stop offset="0" stop-color="#ffe1a8"/><stop offset="0.55" stop-color="#f29a1f"/><stop offset="1" stop-color="#c45f08"/></radialGradient>
+          <radialGradient id="mark-data" cx="0.36" cy="0.32" r="0.75"><stop offset="0" stop-color="#9fb7e0"/><stop offset="0.6" stop-color="#355c99"/><stop offset="1" stop-color="#243f6b"/></radialGradient>
+        </defs>
+        <circle cx="17" cy="23" r="15" fill="url(#mark-human)"/>
+        <circle cx="34" cy="7" r="4.5" fill="url(#mark-data)"/>
+      </svg>
+      <span>Sheik Mohideen A</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span class="menu-icon" aria-hidden="true"></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Sections">
+      <a href="/#story">My Story</a>
+      <a href="/#projects">Projects</a>
+      <a href="/#experience">Experience</a>
+      <a href="/#skills">Skills</a>
+      <a class="nav-cta" href="/#contact">Hire Me</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="space-band lost" data-space aria-labelledby="lost-title">
+    <div class="wrap lost-inner">
+      <p class="lost-code" aria-hidden="true">404</p>
+      <h1 id="lost-title">This page drifted out of orbit</h1>
+      <p class="lost-text">The link may be old or mistyped. My projects, case studies and resume are all on the homepage.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/">Go to the Homepage</a>
+        <a class="btn btn-ghost" href="/#projects">See My Projects</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="/assets/space.js"></script>
+<script src="/assets/site.js"></script>
+</body>
+</html>

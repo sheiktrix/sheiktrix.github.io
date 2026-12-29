@@ -5,7 +5,11 @@
    - Case study page styles start at "CASE STUDY PAGES".
    - Scroll animations are at the end, under "SCROLL MOTION".
    ===================================================================== */
+/* Fonts are served from this site (assets/), so the first paint never waits on another server.
+   Archivo: one variable file with every weight and width the site uses. */
+@font-face { font-family: "Archivo"; src: url("archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap; }
 /* Tamil text on the BhashaNow page: a small subset of Noto Sans Tamil, loaded only where Tamil appears */
+@font-face { font-family: "Noto Sans Tamil"; src: url("noto-sans-tamil.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0B80-0BFF; }
 
 /* ===== DESIGN TOKENS: change the look here ===== */
 :root {
@@ -376,7 +380,7 @@ mark.hl {
 .tag { display: inline-block; padding: 3px 11px; border-radius: 999px; border: 1px solid #f1d2ac; background: #fffaf3; font-size: 0.8125rem; font-weight: 650; color: var(--ink); white-space: nowrap; }
 .tag-live { background: var(--human-soft); border-color: #f4d2a3; color: var(--human-deep); }
 .tag-shipped { background: var(--data-soft); border-color: #cddaee; color: var(--data); }
-.project h4 { font-size: clamp(1.35rem, 2.3vw, 1.8rem); font-weight: 720; font-stretch: 112%; line-height: 1.18; }
+.project h3, .project h4 { font-size: clamp(1.35rem, 2.3vw, 1.8rem); font-weight: 720; font-stretch: 112%; line-height: 1.18; }
 .project-head p:last-child { margin: 14px 0 0; color: var(--muted); max-width: 46ch; }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 26px; }
 .split > div { padding: 16px 18px 14px; border-radius: 14px; }
@@ -426,6 +430,14 @@ mark.hl {
 .contact-card .btn-ghost { background: rgba(255, 255, 255, 0.04); color: #fff; border-color: rgba(255, 255, 255, 0.5); box-shadow: none; }
 .contact-card .btn-ghost:hover { background: rgba(255, 255, 255, 0.1); border-color: #ffd38a; }
 .contact-card :focus-visible { outline-color: #ffd38a; }
+/* Phones: Copy Email on its own row, the two links side by side, the phone button below */
+@media (max-width: 520px) {
+  .contact-card .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .contact-card .actions .btn { width: 100%; min-width: 0; padding: 0 10px; }
+  .contact-card .actions .btn-primary, .contact-card #show-phone { grid-column: 1 / -1; }
+  .contact-card .orb-3 { left: 9%; right: auto; top: 7%; bottom: auto; }
+}
+@media (max-width: 359px) { .contact-card .actions { grid-template-columns: 1fr; } }
 .copy-status { min-height: 1.6em; margin: 14px 0 0; color: #ffd38a; font-weight: 600; }
 .orb { position: absolute; z-index: 0; border-radius: 50%; pointer-events: none; aspect-ratio: 1; }
 .orb-1 { width: clamp(120px, 21vw, 250px); right: -3%; top: -16%; background: var(--sphere-human); box-shadow: 0 34px 60px -24px rgba(242, 154, 31, 0.5); }
@@ -552,7 +564,7 @@ mark.hl {
 /* --- Hands-on research --- */
 .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .field-card { padding: 22px; border-radius: 18px; background: #fff; border: var(--edge); box-shadow: var(--shadow-md); }
-.field-card h4 { font-size: 1.15rem; font-weight: 720; font-stretch: 108%; }
+.field-card h3, .field-card h4 { font-size: 1.15rem; font-weight: 720; font-stretch: 108%; }
 .field-sub { margin: 4px 0 14px !important; font-size: 0.9rem; color: var(--muted); }
 .field-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .field-list li { position: relative; margin: 0; padding-left: 20px; font-size: 0.97rem; line-height: 1.45; }
@@ -606,7 +618,7 @@ mark.hl {
 .hyp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .hyp { display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 16px; background: #fff; border: var(--edge); box-shadow: var(--shadow-md); }
 .hyp-id { align-self: flex-start; padding: 2px 10px; border-radius: 999px; background: var(--data-soft); font-size: 0.78rem; font-weight: 800; color: var(--data); }
-.hyp h4 { font-size: 1.08rem; font-weight: 720; line-height: 1.25; }
+.hyp h3, .hyp h4 { font-size: 1.08rem; font-weight: 720; line-height: 1.25; }
 .hyp dl { display: grid; gap: 8px; margin: 0; }
 .hyp dt { font-size: 0.8rem; font-weight: 700; color: var(--human-deep); }
 .hyp dd { margin: 0; font-size: 0.93rem; line-height: 1.45; }
@@ -718,6 +730,7 @@ mark.hl {
 .metric-cards div { padding: 15px 18px; border-radius: 14px; background: #fff; border: var(--edge); box-shadow: var(--shadow-md); }
 .metric-cards dt { margin-bottom: 4px; font-size: 0.8rem; font-weight: 700; color: var(--human-deep); }
 .metric-cards dd { margin: 0; font-size: 0.93rem; line-height: 1.45; }
+.metric-cards .metric-measure { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 0.875rem; color: var(--muted); }
 @media (max-width: 760px) { .test-grid, .metric-cards { grid-template-columns: 1fr; } }
 
 /* --- Targets: where each metric is today and where it should land --- */
@@ -783,8 +796,8 @@ mark.hl {
 /* --- Product hubs --- */
 .hub-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 6px 0 18px; }
 .hub { padding: 16px 18px; border-radius: 14px; background: #fff; border: var(--edge); box-shadow: var(--shadow-md); }
-.hub h4 { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 1rem; font-weight: 720; }
-.hub h4::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--sphere-data); }
+.hub h3, .hub h4 { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 1rem; font-weight: 720; }
+.hub h3::before, .hub h4::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--sphere-data); }
 .hub p { margin: 0; font-size: 0.93rem; line-height: 1.45; }
 @media (max-width: 900px) { .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .hub-grid { grid-template-columns: 1fr; } }
@@ -808,7 +821,7 @@ mark.hl {
 /* --- Criteria grouped by hub --- */
 .criteria-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .criteria { padding: 15px 18px; border-radius: 14px; background: #f6f8fc; border: 1px solid #e8edf6; }
-.criteria h4 { margin-bottom: 8px; font-size: 0.85rem; font-weight: 750; color: var(--data); }
+.criteria h3, .criteria h4 { margin-bottom: 8px; font-size: 0.85rem; font-weight: 750; color: var(--data); }
 .criteria ol { margin: 0; padding-left: 1.6em; }
 .criteria li { margin: 0 0 0.4em; font-size: 0.93rem; line-height: 1.4; }
 .criteria li::marker { font-weight: 700; color: var(--muted); }
