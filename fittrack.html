@@ -11,7 +11,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FitTrack Case Study | Sheik Mohideen A</title>
-<meta name="description" content="How I traced FitTrack's first-week churn to a mismatch between what beginners expect and what the app offers, and proposed a habit-building first week instead of an onboarding-only fix.">
+<meta name="description" content="How I traced FitTrack's first-week churn to a gap between what beginners expect and what the app offers, and proposed a habit-building first week.">
 <meta name="author" content="Sheik Mohideen A">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#141d31">
@@ -20,15 +20,13 @@
 <meta property="og:url" content="https://sheiktrix.github.io/fittrack.html">
 <meta property="og:title" content="First-Week Churn Was a Motivation Problem, Not a Tracking Problem">
 <meta property="og:description" content="A product case study by Sheik Mohideen A: why 30% of new users left in week one, and the habit-building first week I'd ship.">
-<meta property="og:image" content="https://sheiktrix.github.io/assets/og-image.jpg">
+<meta property="og:image" content="https://sheiktrix.github.io/assets/og-fittrack.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Sheik Mohideen A, Product Management">
+<meta property="og:image:alt" content="FitTrack case study by Sheik Mohideen A">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://sheiktrix.github.io/assets/og-image.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<meta name="twitter:image" content="https://sheiktrix.github.io/assets/og-fittrack.jpg">
+<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/site.css">
@@ -89,7 +87,7 @@
     <div class="glance-card split-signal"><p class="split-label">The Signal</p><p>30% of new users uninstall within their first week, and the brief asked only for onboarding fixes.</p></div>
     <div class="glance-card split-real"><p class="split-label">The Real Problem</p><p>Beginners expect the app to motivate them, but it's built to track.</p></div>
     <div class="glance-card"><p class="glance-label">What I'd Ship</p><p>A habit-building first week: a gentle goal, one micro-habit, a daily streak and short guided content.</p></div>
-    <div class="glance-card"><p class="glance-label">How It's Measured</p><p>The 7-day uninstall rate, backed by 7-day activity and interviews with beginners.</p></div>
+    <div class="glance-card"><p class="glance-label">How It's Measured</p><p>The 7-day uninstall rate, from 30% to 25% or lower, backed by 7-day activity and interviews with beginners.</p></div>
   </div>
 </section>
 </div>
@@ -135,9 +133,9 @@
       <h2 class="case-h2" id="discovery-title">Ruling Out the Usual Suspects</h2>
       <p>Before talking to anyone, I listed what could have changed, so each cause can be checked against the churn trend.</p>
       <div class="criteria-grid">
-        <div class="criteria"><h4>Users</h4><ul><li>Is churn limited to one segment or demographic?</li><li>Have users reported bugs or issues?</li><li>Is it Android, iOS or both?</li></ul></div>
-        <div class="criteria"><h4>Inside the App</h4><ul><li>Did the onboarding steps change?</li><li>Did a new or changed feature ship just before?</li><li>Any new bugs in the latest version?</li><li>Did load or response times get worse?</li><li>Are ads, the store listing or other messaging attracting poor-fit users?</li></ul></div>
-        <div class="criteria"><h4>In the Market</h4><ul><li>Did a new competitor launch?</li><li>Did a rival ship a major feature or a viral campaign?</li><li>Did a rival make its pricing more attractive?</li></ul></div>
+        <div class="criteria"><h3>Users</h3><ul><li>Is churn limited to one segment or demographic?</li><li>Have users reported bugs or issues?</li><li>Is it Android, iOS or both?</li></ul></div>
+        <div class="criteria"><h3>Inside the App</h3><ul><li>Did the onboarding steps change?</li><li>Did a new or changed feature ship just before?</li><li>Any new bugs in the latest version?</li><li>Did load or response times get worse?</li><li>Are ads, the store listing or other messaging attracting poor-fit users?</li></ul></div>
+        <div class="criteria"><h3>In the Market</h3><ul><li>Did a new competitor launch?</li><li>Did a rival ship a major feature or a viral campaign?</li><li>Did a rival make its pricing more attractive?</li></ul></div>
       </div>
 
       <h3 class="case-h3">Interview Both Groups, Then Compare</h3>
@@ -179,7 +177,7 @@
       <p>My hypothesis: two very different groups, told apart by their first week.</p>
       <div class="field-grid">
         <div class="field-card">
-          <h4>The Goal-Oriented Engager</h4>
+          <h3>The Goal-Oriented Engager</h3>
           <p class="field-sub">The 70% who stay. Driven by specific, measurable fitness goals.</p>
           <ul class="field-list">
             <li><strong>Sees FitTrack As</strong>A tool for progress: tracking achievements, seeing trends, staying accountable.</li>
@@ -189,7 +187,7 @@
           </ul>
         </div>
         <div class="field-card is-focus">
-          <h4>The Passive Aspirant</h4>
+          <h3>The Passive Aspirant</h3>
           <p class="field-sub">The 30% who leave. Motivated by the idea of being fit, without the habit yet.</p>
           <ul class="field-list">
             <li><strong>Sees FitTrack As</strong>A source of motivation and inspiration, not a tool.</li>
@@ -247,7 +245,7 @@
             <div class="streak-box">
               <span class="streak-num">3</span>
               <span class="streak-label">Day Streak</span>
-              <span class="streak-days" aria-label="Three of seven days done"><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i></i><i></i><i></i><i></i></span>
+              <span class="streak-days" role="img" aria-label="Three of seven days done"><i class="is-done"></i><i class="is-done"></i><i class="is-done"></i><i></i><i></i><i></i><i></i></span>
             </div>
             <div class="habit-item"><span class="habit-tick" aria-hidden="true"></span><div><strong>Walk for 10 Minutes</strong><small>Today's Micro-Habit: Done</small></div></div>
             <p class="habit-badge">New Badge: 3 Days in a Row</p>
@@ -275,11 +273,12 @@
     <!-- ===== HOW IT'S MEASURED ===== -->
     <section class="case-section" id="measured" aria-labelledby="measured-title">
       <h2 class="case-h2" id="measured-title">Measured by Who's Still There on Day 7</h2>
-      <p>The brief's own number stays the main test, with two checks on whether beginners are actually building the habit.</p>
-      <dl class="metric-cards">
-        <div><dt>Primary Metric</dt><dd>7-day uninstall rate: a significant drop from today's 30%.</dd></div>
+      <p>The brief's own number stays the main test, with two checks on whether beginners are building the habit and a guardrail for the users who already stay.</p>
+      <dl class="metric-cards is-four">
+        <div><dt>Primary Metric</dt><dd>7-day uninstall rate: from today's 30% to 25% or lower, so one in six of today's leavers stays.</dd></div>
         <div><dt>Engagement</dt><dd>7-day activity rate: the share of new users who complete at least three activities, such as logging a daily win or watching guided content, in their first week.</dd></div>
         <div><dt>Qualitative</dt><dd>Interviews with new Passive Aspirants: do they find the app "motivating" and "easy to use"?</dd></div>
+        <div><dt>Guardrail</dt><dd>Goal-Oriented Engagers keep logging as often as today, so the change doesn't cost the users who already stay.</dd></div>
       </dl>
     </section>
 
@@ -313,7 +312,7 @@
 
 <!-- ===== MORE PROJECTS ===== -->
 <nav class="wrap case-pager" aria-label="More projects">
-  <a class="pager-link" href="index.html#snapmint"><small>Previous Project</small><span>Low BNPL Conversion Was a Trust Problem, Not a UX Gap</span></a>
+  <a class="pager-link" href="bhashanow.html"><small>Previous Project</small><span>BhashaNow's <span class="nowrap">Drop-Off</span> Was a Fear Problem, Not a Language Problem</span></a>
   <a class="pager-link is-next" href="digihealth.html"><small>Next Project</small><span>Diabetes Care Built Around Missed <span class="nowrap">Follow-Ups</span> and Scattered Records</span></a>
 </nav>
 
@@ -329,6 +328,7 @@
       <a class="contact-email" href="mailto:sheikmohideen2910@gmail.com">sheikmohideen2910<wbr>@gmail.com</a>
       <div class="actions">
         <button class="btn btn-primary" type="button" data-copy="sheikmohideen2910@gmail.com">Copy Email</button>
+        <a class="btn btn-ghost" href="assets/Sheik_Mohideen_A.pdf" target="_blank" rel="noopener">View Resume</a>
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/sheiktrix/" target="_blank" rel="noopener">LinkedIn</a>
         <!-- Phone number is only shown after a click, so bots can't scrape it. Delete this button to hide it completely. -->
         <button class="btn btn-ghost" type="button" id="show-phone">Show Phone Number</button>
